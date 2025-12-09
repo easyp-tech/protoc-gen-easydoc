@@ -1,0 +1,107 @@
+// Documentation annotations for Protocol Buffers.
+//
+// This package provides lightweight annotations for API documentation
+// without requiring heavy dependencies like protoc-gen-validate or
+// google.api.field_behavior.
+//
+// Usage:
+//
+//	import "doc/v1/doc.proto";
+//
+//	message CreateUserRequest {
+//	  string user_id = 1 [(doc.v1.field) = {
+//	    required: true
+//	    format: FORMAT_UUID
+//	  }];
+//
+//	  string email = 2 [(doc.v1.field) = {
+//	    required: true
+//	    format: FORMAT_EMAIL
+//	    example: "john.doe@example.com"
+//	  }];
+//
+//	  int32 age = 3 [(doc.v1.field) = {
+//	    min: 0
+//	    max: 150
+//	  }];
+//	}
+syntax = "proto3";
+
+package doc.v1;
+
+import "google/protobuf/descriptor.proto";
+
+option go_package = "github.com/easyp-tech/protoc-gen-apidoc/doc/v1;docv1";
+
+// Well-known field formats.
+// Provide IDE autocompletion and meaningful example generation.
+enum Format {
+  FORMAT_UNSPECIFIED = 0;
+
+  // String formats
+  FORMAT_UUID = 1;       // UUID v4: "550e8400-e29b-41d4-a716-446655440000"
+  FORMAT_EMAIL = 2;      // Email: "user@example.com"
+  FORMAT_URI = 3;        // URI/URL: "https://example.com/path"
+  FORMAT_HOSTNAME = 4;   // Hostname: "example.com"
+  FORMAT_SLUG = 5;       // URL-friendly: "my-blog-post"
+
+  // Date/Time formats
+  FORMAT_DATE = 10;      // ISO 8601 date: "2024-01-15"
+  FORMAT_DATE_TIME = 11; // ISO 8601 datetime: "2024-01-15T10:30:00Z"
+  FORMAT_TIME = 12;      // Time: "10:30:00"
+  FORMAT_DURATION = 13;  // Duration: "3600s", "1h30m"
+
+  // Network formats
+  FORMAT_IPV4 = 20; // IPv4: "192.168.1.1"
+  FORMAT_IPV6 = 21; // IPv6: "2001:db8::1"
+  FORMAT_MAC = 22;  // MAC address: "00:1B:44:11:3A:B7"
+  FORMAT_CIDR = 23; // CIDR notation: "192.168.1.0/24"
+
+  // Identifiers
+  FORMAT_PHONE = 30;       // E.164 phone: "+14155552671"
+  FORMAT_CREDIT_CARD = 31; // Credit card number
+  FORMAT_IBAN = 32;        // International Bank Account Number
+  FORMAT_BIC = 33;         // Bank Identifier Code (SWIFT)
+
+  // Encoding
+  FORMAT_BYTE = 40; // Base64 encoded bytes
+  FORMAT_HEX = 41;  // Hexadecimal string
+}
+
+// Field documentation options.
+message FieldOptions {
+  // Mark field as required.
+  bool required = 1;
+
+  // Mark field as output-only (set by server, read-only for clients).
+  bool output_only = 2;
+
+  // Mark field as immutable (can only be set on create).
+  bool immutable = 3;
+
+  // Format specification.
+  oneof format_spec {
+    // Well-known format with IDE autocompletion.
+    Format format = 10;
+    // Custom format string for non-standard formats.
+    string custom_format = 11;
+  }
+
+  // Example value (overrides auto-generated).
+  string example = 20;
+
+  // Numeric constraints (for int32, int64, float, double, etc.).
+  optional double min = 30;
+  optional double max = 31;
+
+  // Length constraints (for string, bytes, repeated fields).
+  optional int32 min_length = 32;
+  optional int32 max_length = 33;
+
+  // Regex pattern (for string fields).
+  string pattern = 34;
+}
+
+extend google.protobuf.FieldOptions {
+  FieldOptions field = 1179;
+}

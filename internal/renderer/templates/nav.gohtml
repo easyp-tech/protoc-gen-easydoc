@@ -1,0 +1,78 @@
+{{define "nav"}}
+<div class="nav-header">
+    <h2>API Reference</h2>
+    <div class="subtitle">{{.Package}}</div>
+</div>
+
+<div class="nav-search">
+    <div class="search-wrapper">
+        <span class="material-symbols-rounded">search</span>
+        <input type="text" class="search-input" id="nav-search" placeholder="Search...">
+    </div>
+</div>
+
+{{if .Services}}
+<div class="nav-section" data-section="services">
+    <h3>Services</h3>
+    {{range $service := .Services}}
+    <a href="#{{anchor $service.FullName}}" class="nav-link{{if $service.Deprecated}} deprecated{{end}}" data-name="{{lower $service.Name}}">
+        <span class="material-symbols-rounded">hub</span>
+        {{$service.Name}}
+    </a>
+    {{if $service.Methods}}
+    <div class="nav-nested">
+        {{range $method := $service.Methods}}
+        <a href="#{{anchor $service.FullName}}-{{anchor $method.Name}}" class="nav-link nav-link-method{{if $method.Deprecated}} deprecated{{end}}" data-name="{{lower $method.Name}}">
+            <span class="material-symbols-rounded">{{methodIcon $method}}</span>
+            {{$method.Name}}
+            {{if $method.HTTP}}<span class="nav-method-badge">{{$method.HTTP.Method}}</span>{{end}}
+        </a>
+        {{end}}
+    </div>
+    {{end}}
+    {{end}}
+</div>
+{{end}}
+
+{{if .Messages}}
+<div class="nav-section" data-section="messages">
+    <h3>Messages</h3>
+    {{range .Messages}}
+    {{template "navMessage" dict "Msg" . "Depth" 0}}
+    {{end}}
+</div>
+{{end}}
+
+{{if .Enums}}
+<div class="nav-section" data-section="enums">
+    <h3>Enums</h3>
+    {{range .Enums}}
+    <a href="#{{anchor .FullName}}" class="nav-link{{if .Deprecated}} deprecated{{end}}" data-name="{{lower .Name}}">
+        <span class="material-symbols-rounded">list</span>
+        {{.Name}}
+    </a>
+    {{end}}
+</div>
+{{end}}
+{{end}}
+
+{{define "navMessage"}}
+<a href="#{{anchor .Msg.FullName}}" class="nav-link{{if .Msg.Deprecated}} deprecated{{end}}" data-name="{{lower .Msg.Name}}">
+    <span class="material-symbols-rounded">data_object</span>
+    {{.Msg.Name}}
+</a>
+{{if and (lt .Depth 2) (or .Msg.Nested .Msg.Enums)}}
+<div class="nav-nested">
+    {{$parentDepth := .Depth}}
+    {{range .Msg.Nested}}
+    {{template "navMessage" dict "Msg" . "Depth" (add $parentDepth 1)}}
+    {{end}}
+    {{range .Msg.Enums}}
+    <a href="#{{anchor .FullName}}" class="nav-link{{if .Deprecated}} deprecated{{end}}" data-name="{{lower .Name}}">
+        <span class="material-symbols-rounded">list</span>
+        {{.Name}}
+    </a>
+    {{end}}
+</div>
+{{end}}
+{{end}}

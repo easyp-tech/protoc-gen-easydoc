@@ -1,0 +1,206 @@
+{
+  "file": "doc/v1/doc.proto",
+  "package": "doc.v1",
+  "messages": [
+    {
+      "name": "FieldOptions",
+      "full_name": "doc.v1.FieldOptions",
+      "description": "Field documentation options.",
+      "fields": [
+        {
+          "name": "required",
+          "number": 1,
+          "type": "bool",
+          "label": "optional",
+          "description": "Mark field as required.",
+          "json_name": "required"
+        },
+        {
+          "name": "output_only",
+          "number": 2,
+          "type": "bool",
+          "label": "optional",
+          "description": "Mark field as output-only (set by server, read-only for clients).",
+          "json_name": "outputOnly"
+        },
+        {
+          "name": "immutable",
+          "number": 3,
+          "type": "bool",
+          "label": "optional",
+          "description": "Mark field as immutable (can only be set on create).",
+          "json_name": "immutable"
+        },
+        {
+          "name": "example",
+          "number": 20,
+          "type": "string",
+          "label": "optional",
+          "description": "Example value (overrides auto-generated).",
+          "json_name": "example"
+        },
+        {
+          "name": "min",
+          "number": 30,
+          "type": "double",
+          "label": "optional",
+          "description": "Numeric constraints (for int32, int64, float, double, etc.).",
+          "json_name": "min"
+        },
+        {
+          "name": "max",
+          "number": 31,
+          "type": "double",
+          "label": "optional",
+          "json_name": "max"
+        },
+        {
+          "name": "min_length",
+          "number": 32,
+          "type": "int32",
+          "label": "optional",
+          "description": "Length constraints (for string, bytes, repeated fields).",
+          "json_name": "minLength"
+        },
+        {
+          "name": "max_length",
+          "number": 33,
+          "type": "int32",
+          "label": "optional",
+          "json_name": "maxLength"
+        },
+        {
+          "name": "pattern",
+          "number": 34,
+          "type": "string",
+          "label": "optional",
+          "description": "Regex pattern (for string fields).",
+          "json_name": "pattern"
+        }
+      ],
+      "oneofs": [
+        {
+          "name": "format_spec",
+          "fields": [
+            {
+              "name": "format",
+              "number": 10,
+              "type": "enum",
+              "type_ref": {
+                "name": "Format",
+                "full_name": "doc.v1.Format"
+              },
+              "label": "optional",
+              "description": "Well-known format with IDE autocompletion.",
+              "json_name": "format",
+              "oneof": "format_spec"
+            },
+            {
+              "name": "custom_format",
+              "number": 11,
+              "type": "string",
+              "label": "optional",
+              "description": "Custom format string for non-standard formats.",
+              "json_name": "customFormat",
+              "oneof": "format_spec"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "Format",
+      "full_name": "doc.v1.Format",
+      "description": "Well-known field formats.\nProvide IDE autocompletion and meaningful example generation.",
+      "values": [
+        {
+          "name": "FORMAT_UNSPECIFIED",
+          "number": 0
+        },
+        {
+          "name": "FORMAT_UUID",
+          "number": 1,
+          "description": "String formats"
+        },
+        {
+          "name": "FORMAT_EMAIL",
+          "number": 2
+        },
+        {
+          "name": "FORMAT_URI",
+          "number": 3
+        },
+        {
+          "name": "FORMAT_HOSTNAME",
+          "number": 4
+        },
+        {
+          "name": "FORMAT_SLUG",
+          "number": 5
+        },
+        {
+          "name": "FORMAT_DATE",
+          "number": 10,
+          "description": "Date/Time formats"
+        },
+        {
+          "name": "FORMAT_DATE_TIME",
+          "number": 11
+        },
+        {
+          "name": "FORMAT_TIME",
+          "number": 12
+        },
+        {
+          "name": "FORMAT_DURATION",
+          "number": 13
+        },
+        {
+          "name": "FORMAT_IPV4",
+          "number": 20,
+          "description": "Network formats"
+        },
+        {
+          "name": "FORMAT_IPV6",
+          "number": 21
+        },
+        {
+          "name": "FORMAT_MAC",
+          "number": 22
+        },
+        {
+          "name": "FORMAT_CIDR",
+          "number": 23
+        },
+        {
+          "name": "FORMAT_PHONE",
+          "number": 30,
+          "description": "Identifiers"
+        },
+        {
+          "name": "FORMAT_CREDIT_CARD",
+          "number": 31
+        },
+        {
+          "name": "FORMAT_IBAN",
+          "number": 32
+        },
+        {
+          "name": "FORMAT_BIC",
+          "number": 33
+        },
+        {
+          "name": "FORMAT_BYTE",
+          "number": 40,
+          "description": "Encoding"
+        },
+        {
+          "name": "FORMAT_HEX",
+          "number": 41
+        }
+      ]
+    }
+  ]
+}

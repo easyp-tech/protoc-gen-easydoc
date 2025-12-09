@@ -1,0 +1,245 @@
+{{define "main"}}
+<header class="page-header">
+    <h1>{{.File}}</h1>
+    <span class="proto-path">package {{.Package}}</span>
+</header>
+
+{{range .Services}}
+{{template "service" .}}
+{{end}}
+
+{{range .Messages}}
+{{template "message" .}}
+{{end}}
+
+{{range .Enums}}
+{{template "enum" .}}
+{{end}}
+{{end}}
+
+{{define "service"}}
+<section class="card{{if .Deprecated}} deprecated{{end}}" id="{{anchor .FullName}}">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="material-symbols-rounded">hub</span>
+            <h2>{{.Name}}</h2>
+            {{if .Deprecated}}<span class="badge badge-deprecated">deprecated</span>{{end}}
+        </div>
+        <span class="card-subtitle">{{.FullName}}</span>
+    </div>
+    <div class="card-body">
+        {{if .Description}}<div class="description">{{markdown .Description}}</div>{{end}}
+        {{range .Methods}}
+        {{template "method" dict "Method" . "Service" $}}
+        {{end}}
+    </div>
+</section>
+{{end}}
+
+{{define "method"}}
+{{$m := .Method}}
+{{$s := .Service}}
+<details class="method-block{{if $m.Deprecated}} deprecated{{end}}" id="{{anchor $s.FullName}}-{{anchor $m.Name}}" open>
+    <summary class="method-header">
+        <span class="badge {{badgeClass $m}}">{{badgeText $m}}</span>
+        {{if $m.HTTP}}<span class="badge badge-http badge-{{lower $m.HTTP.Method}}">{{$m.HTTP.Method}}</span>{{end}}
+        <span class="method-name">{{$m.Name}}</span>
+        {{if $m.Description}}<span class="method-desc-short">{{truncate $m.Description 60}}</span>{{end}}
+        {{if $m.Deprecated}}<span class="badge badge-deprecated">deprecated</span>{{end}}
+        <span class="material-symbols-rounded method-chevron">expand_more</span>
+    </summary>
+    <div class="method-details">
+        {{if $m.Description}}<div class="description">{{markdown $m.Description}}</div>{{end}}
+
+        {{if $m.HTTP}}
+        <div class="protocol-tabs" data-method-id="{{anchor $s.FullName}}-{{anchor $m.Name}}">
+            <button class="protocol-tab active" data-tab="grpc">gRPC</button>
+            <button class="protocol-tab" data-tab="http">HTTP</button>
+        </div>
+
+        <div class="protocol-content grpc-content active" data-tab-content="grpc">
+            {{template "grpcContent" $m}}
+        </div>
+
+        <div class="protocol-content http-content" data-tab-content="http">
+            {{template "httpContent" $m}}
+        </div>
+        {{else}}
+        {{template "grpcContent" $m}}
+        {{end}}
+    </div>
+</details>
+{{end}}
+
+{{define "grpcContent"}}
+<div class="io-grid">
+    <div class="io-box">
+        <span class="io-label">Request</span>
+        <div class="type-pill{{if .Input.Streaming}} streaming{{end}}">
+            <span class="material-symbols-rounded">arrow_forward</span>
+            {{if .Input.FullName}}<a href="#{{anchor .Input.FullName}}">{{.Input.Name}}</a>{{else}}Empty{{end}}
+        </div>
+    </div>
+    <div class="io-box">
+        <span class="io-label">Response</span>
+        <div class="type-pill{{if .Output.Streaming}} streaming{{end}}">
+            <span class="material-symbols-rounded">arrow_back</span>
+            {{if .Output.FullName}}<a href="#{{anchor .Output.FullName}}">{{.Output.Name}}</a>{{else}}Empty{{end}}
+        </div>
+    </div>
+</div>
+
+{{if .Input.FullName}}
+{{template "exampleBlock" dict "Title" "Request Example" "ID" (printf "grpc-request-%s" .Name) "Message" (findMessage .Input.FullName)}}
+{{end}}
+
+{{if .Output.FullName}}
+{{template "exampleBlock" dict "Title" "Response Example" "ID" (printf "grpc-response-%s" .Name) "Message" (findMessage .Output.FullName)}}
+{{end}}
+{{end}}
+
+{{define "httpContent"}}
+{{$http := .HTTP}}
+{{if isStreaming .}}
+<div class="rest-streaming-notice rest-streaming-websocket">
+    <span class="material-symbols-rounded">{{streamIcon .}}</span>
+    <div>
+        <strong>WebSocket</strong>
+        <span>{{streamDescription .}}</span>
+    </div>
+</div>
+{{end}}
+
+<div class="rest-endpoint">
+    <span class="rest-method rest-method-{{lower $http.Method}}">{{$http.Method}}</span>
+    <code class="rest-pattern">{{$http.Pattern}}</code>
+    {{if isStreaming .}}<span class="badge badge-websocket">WebSocket</span>{{end}}
+</div>
+
+{{if $http.PathParams}}
+<div class="rest-section">
+    <h4 class="rest-section-title">Path Parameters</h4>
+    <table class="schema-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+        {{range $http.PathParams}}
+        <tr>
+            <td><code>{{.}}</code></td>
+            <td>string</td>
+            <td></td>
+        </tr>
+        {{end}}
+        </tbody>
+    </table>
+</div>
+{{end}}
+
+{{if and (eq $http.Method "GET") .Input.FullName}}
+{{$inputMsg := findMessage .Input.FullName}}
+{{if $inputMsg}}
+{{$queryFields := excludeFields $inputMsg.Fields $http.PathParams}}
+{{if $queryFields}}
+<div class="rest-section">
+    <h4 class="rest-section-title">Query Parameters</h4>
+    <table class="schema-table">
+        <thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+        {{range $queryFields}}
+        <tr>
+            <td><code>{{if .JSONName}}{{.JSONName}}{{else}}{{.Name}}{{end}}</code></td>
+            <td>{{.Type}}</td>
+            <td>{{if .Description}}{{markdown .Description}}{{end}}</td>
+        </tr>
+        {{end}}
+        </tbody>
+    </table>
+</div>
+{{end}}
+{{end}}
+{{end}}
+
+{{if and $http.Body (ne $http.Method "GET") (ne $http.Method "DELETE")}}
+<div class="rest-section">
+    <h4 class="rest-section-title">Request Body</h4>
+    {{if eq $http.Body "*"}}
+    {{$inputMsg := findMessage .Input.FullName}}
+    {{if $inputMsg}}
+    {{template "exampleBlock" dict "Title" "Body" "ID" (printf "rest-body-%s" .Name) "Message" $inputMsg "Exclude" $http.PathParams}}
+    {{end}}
+    {{else}}
+    {{$inputMsg := findMessage .Input.FullName}}
+    {{if $inputMsg}}
+    {{$bodyField := findField $inputMsg $http.Body}}
+    {{if and $bodyField $bodyField.TypeRef}}
+    {{$bodyMsg := findMessage $bodyField.TypeRef.FullName}}
+    {{if $bodyMsg}}
+    {{template "exampleBlock" dict "Title" (printf "Body (%s)" $bodyField.TypeRef.Name) "ID" (printf "rest-body-%s" .Name) "Message" $bodyMsg}}
+    {{end}}
+    {{end}}
+    {{end}}
+    {{end}}
+</div>
+{{end}}
+
+<div class="rest-section">
+    <h4 class="rest-section-title">Response</h4>
+    {{if and $http.ResponseBody .Output.FullName}}
+    {{$outputMsg := findMessage .Output.FullName}}
+    {{if $outputMsg}}
+    {{$respField := findField $outputMsg $http.ResponseBody}}
+    {{if $respField}}
+    <div class="rest-response-notice">
+        <span class="material-symbols-rounded">info</span>
+        <span>HTTP response returns only the <code>{{$http.ResponseBody}}</code> field from <code>{{.Output.Name}}</code></span>
+    </div>
+    {{if and (eq $respField.Type "message") $respField.TypeRef}}
+    {{$respMsg := findMessage $respField.TypeRef.FullName}}
+    {{if $respMsg}}
+    {{template "exampleBlock" dict "Title" (printf "Response (%s)" $respField.TypeRef.Name) "ID" (printf "rest-response-%s" .Name) "Message" $respMsg "Repeated" (eq $respField.Label "repeated")}}
+    {{end}}
+    {{end}}
+    {{end}}
+    {{end}}
+    {{else if .Output.FullName}}
+    {{$outputMsg := findMessage .Output.FullName}}
+    {{if $outputMsg}}
+    {{template "exampleBlock" dict "Title" "Response" "ID" (printf "rest-response-%s" .Name) "Message" $outputMsg}}
+    {{end}}
+    {{end}}
+</div>
+
+{{if $http.Additional}}
+<div class="rest-section">
+    <h4 class="rest-section-title">Additional Endpoints</h4>
+    {{range $http.Additional}}
+    <div class="rest-endpoint additional">
+        <span class="rest-method rest-method-{{lower .Method}}">{{.Method}}</span>
+        <code class="rest-pattern">{{.Pattern}}</code>
+    </div>
+    {{end}}
+</div>
+{{end}}
+{{end}}
+
+{{define "exampleBlock"}}
+{{if .Message}}
+<div class="example-section">
+    <div class="example-block collapsed" data-example-id="{{.ID}}">
+        <div class="example-header">
+            <span class="example-title">{{.Title}}</span>
+            <div class="example-header-actions">
+                <button class="example-toggle" data-toggle-target="{{.ID}}">
+                    <span class="material-symbols-rounded">expand_more</span>
+                    Show
+                </button>
+                <button class="copy-btn" data-copy-target="{{.ID}}">
+                    <span class="material-symbols-rounded">content_copy</span>
+                    Copy
+                </button>
+            </div>
+        </div>
+        <pre class="example-code" id="{{.ID}}">{{generateExample .Message .Exclude .Repeated | highlightJSON}}</pre>
+    </div>
+</div>
+{{end}}
+{{end}}

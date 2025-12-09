@@ -1,0 +1,320 @@
+// Example demonstrating doc.v1 annotations for API documentation.
+//
+// This file shows how to use lightweight doc annotations instead of
+// (or alongside) protoc-gen-validate and google.api.field_behavior.
+//
+// Benefits:
+// - No runtime dependencies
+// - Simple and focused on documentation
+// - IDE autocompletion for well-known formats
+syntax = "proto3";
+
+package examples.doc;
+
+import "doc/v1/doc.proto";
+
+option go_package = "github.com/easyp-tech/protoc-gen-apidoc/examples;examples";
+
+// AccountService manages user accounts.
+service AccountService {
+  // CreateAccount registers a new user account.
+  rpc CreateAccount(CreateAccountRequest) returns (CreateAccountResponse);
+
+  // GetAccount retrieves account details by ID.
+  rpc GetAccount(GetAccountRequest) returns (GetAccountResponse);
+
+  // UpdateAccount modifies account settings.
+  rpc UpdateAccount(UpdateAccountRequest) returns (UpdateAccountResponse);
+
+  // ListAccounts returns a paginated list of accounts.
+  rpc ListAccounts(ListAccountsRequest) returns (ListAccountsResponse);
+}
+
+// CreateAccountRequest contains data for creating a new account.
+message CreateAccountRequest {
+  // Unique username for the account.
+  string username = 1 [(.doc.v1.field) = {
+    required: true
+    min_length: 3
+    max_length: 32
+    pattern: "^[a-z][a-z0-9_-]*$"
+  }];
+
+  // Email address for account verification and notifications.
+  string email = 2 [(.doc.v1.field) = {
+    required: true
+    format: FORMAT_EMAIL
+  }];
+
+  // Phone number for two-factor authentication.
+  string phone = 3 [(.doc.v1.field).format = FORMAT_PHONE];
+
+  // Password for the account.
+  string password = 4 [(.doc.v1.field) = {
+    required: true
+    min_length: 8
+    max_length: 128
+  }];
+
+  // Profile information.
+  Profile profile = 5;
+}
+
+// CreateAccountResponse contains the newly created account.
+message CreateAccountResponse {
+  // The created account.
+  Account account = 1;
+}
+
+// GetAccountRequest identifies an account to retrieve.
+message GetAccountRequest {
+  // Account identifier.
+  string account_id = 1 [(.doc.v1.field) = {
+    required: true
+    format: FORMAT_UUID
+  }];
+}
+
+// GetAccountResponse contains the requested account.
+message GetAccountResponse {
+  // The requested account.
+  Account account = 1;
+}
+
+// UpdateAccountRequest contains fields to update.
+message UpdateAccountRequest {
+  // Account identifier.
+  string account_id = 1 [(.doc.v1.field) = {
+    required: true
+    format: FORMAT_UUID
+  }];
+
+  // New email address (optional).
+  optional string email = 2 [(.doc.v1.field).format = FORMAT_EMAIL];
+
+  // New phone number (optional).
+  optional string phone = 3 [(.doc.v1.field).format = FORMAT_PHONE];
+
+  // Updated profile information.
+  Profile profile = 4;
+}
+
+// UpdateAccountResponse contains the updated account.
+message UpdateAccountResponse {
+  // The updated account.
+  Account account = 1;
+}
+
+// ListAccountsRequest contains pagination parameters.
+message ListAccountsRequest {
+  // Maximum number of accounts to return (1-100).
+  int32 page_size = 1 [(.doc.v1.field) = {
+    min: 1
+    max: 100
+  }];
+
+  // Pagination token from previous response.
+  string page_token = 2 [(.doc.v1.field).max_length = 1024];
+
+  // Filter by status.
+  optional Account.Status status = 3;
+}
+
+// ListAccountsResponse contains paginated accounts.
+message ListAccountsResponse {
+  // List of accounts.
+  repeated Account accounts = 1;
+
+  // Token for fetching the next page.
+  string next_page_token = 2;
+
+  // Total count of matching accounts.
+  int32 total_count = 3 [(.doc.v1.field).output_only = true];
+}
+
+// Account represents a user account.
+message Account {
+  // Unique account identifier.
+  string id = 1 [(.doc.v1.field) = {
+    output_only: true
+    format: FORMAT_UUID
+  }];
+
+  // Account username.
+  string username = 2 [(.doc.v1.field) = {
+    immutable: true
+    min_length: 3
+    max_length: 32
+  }];
+
+  // Account email address.
+  string email = 3 [(.doc.v1.field).format = FORMAT_EMAIL];
+
+  // Account phone number.
+  string phone = 4 [(.doc.v1.field).format = FORMAT_PHONE];
+
+  // Current account status.
+  Status status = 5 [(.doc.v1.field).output_only = true];
+
+  // Account creation timestamp.
+  string created_at = 6 [(.doc.v1.field) = {
+    output_only: true
+    format: FORMAT_DATE_TIME
+  }];
+
+  // Last update timestamp.
+  string updated_at = 7 [(.doc.v1.field) = {
+    output_only: true
+    format: FORMAT_DATE_TIME
+  }];
+
+  // Last login timestamp.
+  string last_login_at = 8 [(.doc.v1.field) = {
+    output_only: true
+    format: FORMAT_DATE_TIME
+  }];
+
+  // Profile information.
+  Profile profile = 9;
+
+  // Account status values.
+  enum Status {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_PENDING = 1;
+    STATUS_ACTIVE = 2;
+    STATUS_SUSPENDED = 3;
+    STATUS_DELETED = 4;
+  }
+}
+
+// Profile contains user profile information.
+message Profile {
+  // Display name.
+  string display_name = 1 [(.doc.v1.field).max_length = 100];
+
+  // Profile bio/description.
+  string bio = 2 [(.doc.v1.field).max_length = 500];
+
+  // Profile avatar URL.
+  string avatar_url = 3 [(.doc.v1.field).format = FORMAT_URI];
+
+  // Personal website.
+  string website = 4 [(.doc.v1.field).format = FORMAT_URI];
+
+  // Location (city, country).
+  string location = 5 [(.doc.v1.field).max_length = 100];
+
+  // Date of birth.
+  string date_of_birth = 6 [(.doc.v1.field).format = FORMAT_DATE];
+
+  // Social links.
+  SocialLinks social = 7;
+}
+
+// SocialLinks contains social media profile URLs.
+message SocialLinks {
+  // Twitter/X profile URL.
+  string twitter = 1 [(.doc.v1.field).format = FORMAT_URI];
+
+  // LinkedIn profile URL.
+  string linkedin = 2 [(.doc.v1.field).format = FORMAT_URI];
+
+  // GitHub profile URL.
+  string github = 3 [(.doc.v1.field).format = FORMAT_URI];
+}
+
+// NetworkConfig demonstrates network-related formats.
+message NetworkConfig {
+  // Server hostname.
+  string hostname = 1 [(.doc.v1.field) = {
+    required: true
+    format: FORMAT_HOSTNAME
+  }];
+
+  // Server IPv4 address.
+  string ipv4_address = 2 [(.doc.v1.field).format = FORMAT_IPV4];
+
+  // Server IPv6 address.
+  string ipv6_address = 3 [(.doc.v1.field).format = FORMAT_IPV6];
+
+  // Network CIDR block.
+  string cidr = 4 [(.doc.v1.field).format = FORMAT_CIDR];
+
+  // MAC address of the network interface.
+  string mac_address = 5 [(.doc.v1.field).format = FORMAT_MAC];
+}
+
+// PaymentInfo demonstrates identifier formats.
+message PaymentInfo {
+  // Credit card number.
+  string card_number = 1 [(.doc.v1.field).format = FORMAT_CREDIT_CARD];
+
+  // IBAN for bank transfers.
+  string iban = 2 [(.doc.v1.field).format = FORMAT_IBAN];
+
+  // Bank BIC/SWIFT code.
+  string bic = 3 [(.doc.v1.field).format = FORMAT_BIC];
+}
+
+// BinaryData demonstrates encoding formats.
+message BinaryData {
+  // Base64 encoded binary content.
+  string content_base64 = 1 [(.doc.v1.field) = {
+    format: FORMAT_BYTE
+    max_length: 10485760
+  }];
+
+  // Hexadecimal encoded hash.
+  string hash_hex = 2 [(.doc.v1.field).format = FORMAT_HEX];
+}
+
+// Article demonstrates slug format.
+message Article {
+  // Article unique identifier.
+  string id = 1 [(.doc.v1.field) = {
+    output_only: true
+    format: FORMAT_UUID
+  }];
+
+  // URL-friendly slug for the article.
+  string slug = 2 [(.doc.v1.field) = {
+    required: true
+    format: FORMAT_SLUG
+    min_length: 3
+    max_length: 100
+  }];
+
+  // Article title.
+  string title = 3 [(.doc.v1.field) = {
+    required: true
+    max_length: 200
+  }];
+
+  // Article content.
+  string content = 4;
+
+  // Publication date.
+  string published_at = 5 [(.doc.v1.field).format = FORMAT_DATE_TIME];
+
+  // Time to read (e.g., "5m", "300s").
+  string read_duration = 6 [(.doc.v1.field).format = FORMAT_DURATION];
+}
+
+// CustomFormatExample demonstrates custom format strings.
+message CustomFormatExample {
+  // Internal product SKU with custom format.
+  string sku = 1 [(.doc.v1.field) = {
+    required: true
+    custom_format: "XX-000-YYY"
+    example: "AB-123-XYZ"
+  }];
+
+  // License key with custom format.
+  string license_key = 2 [(.doc.v1.field) = {
+    custom_format: "XXXX-XXXX-XXXX-XXXX"
+    example: "A1B2-C3D4-E5F6-G7H8"
+  }];
+
+  // Tracking number with carrier-specific format.
+  string tracking_number = 3 [(.doc.v1.field).custom_format = "1Z999AA10123456784"];
+}

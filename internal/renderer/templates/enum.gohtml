@@ -1,0 +1,41 @@
+{{define "enum"}}
+<section class="card{{if .Deprecated}} deprecated{{end}}" id="{{anchor .FullName}}">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="material-symbols-rounded" style="color: var(--color-accent)">list</span>
+            <h2>{{.Name}}</h2>
+            {{if .Deprecated}}<span class="badge badge-deprecated">deprecated</span>{{end}}
+        </div>
+        <span class="card-subtitle">{{.FullName}}</span>
+    </div>
+    <div class="card-body">
+        {{if .Description}}<div class="description">{{markdown .Description}}</div>{{end}}
+
+        {{if .Values}}
+        <table class="schema-table">
+            <thead><tr><th>Name</th><th>Number</th><th>Description</th></tr></thead>
+            <tbody>
+            {{range .Values}}
+            {{template "enumValue" .}}
+            {{end}}
+            </tbody>
+        </table>
+        {{end}}
+
+        {{if .Reserved}}
+        {{template "reserved" .Reserved}}
+        {{end}}
+    </div>
+</section>
+{{end}}
+
+{{define "enumValue"}}
+<tr class="{{if .Deprecated}}deprecated{{end}}">
+    <td>
+        <span class="enum-value-name">{{.Name}}</span>
+        {{if .Deprecated}} <span class="meta-tag deprecated">deprecated</span>{{end}}
+    </td>
+    <td><span class="enum-value-number">{{.Number}}</span></td>
+    <td>{{if .Description}}{{markdown .Description}}{{end}}</td>
+</tr>
+{{end}}

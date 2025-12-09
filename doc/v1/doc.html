@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>doc/v1/doc.proto - API Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+/* ===== CSS Variables - GitHub Dark Dimmed Theme ===== */
+:root {
+    /* Base Palette */
+    --bg-body: #0d1117;
+    --bg-surface: #161b22;
+    --bg-surface-2: #21262d;
+    --bg-surface-3: #30363d;
+
+    --color-primary: #58a6ff;
+    --color-primary-bright: #a5d6ff;
+    --color-primary-dim: rgba(56, 139, 253, 0.15);
+    --color-secondary: #79c0ff;
+    --color-accent: #d2a8ff;
+    --color-success: #3fb950;
+    --color-warning: #d29922;
+    --color-error: #f85149;
+
+    --text-main: #c9d1d9;
+    --text-muted: #8b949e;
+    --text-code: #e6edf3;
+
+    --border-color: #30363d;
+    --border-color-light: #21262d;
+
+    /* Badge Colors */
+    --badge-unary-bg: rgba(56, 139, 253, 0.15);
+    --badge-unary-text: #58a6ff;
+    --badge-unary-border: rgba(56, 139, 253, 0.3);
+
+    --badge-stream-bg: rgba(210, 168, 255, 0.15);
+    --badge-stream-text: #d2a8ff;
+    --badge-stream-border: rgba(210, 168, 255, 0.3);
+
+    --badge-deprecated-bg: rgba(248, 81, 73, 0.15);
+    --badge-deprecated-text: #f85149;
+    --badge-deprecated-border: rgba(248, 81, 73, 0.3);
+
+    --badge-required-bg: rgba(248, 81, 73, 0.15);
+    --badge-required-text: #f85149;
+
+    --badge-repeated-bg: rgba(121, 192, 255, 0.1);
+    --badge-repeated-text: #79c0ff;
+
+    --badge-optional-bg: rgba(139, 148, 158, 0.1);
+    --badge-optional-text: #8b949e;
+
+    /* Validation Colors */
+    --validation-bg: rgba(56, 139, 253, 0.08);
+    --validation-border: rgba(56, 139, 253, 0.3);
+    --validation-text: #58a6ff;
+
+    /* Reserved Colors */
+    --reserved-bg: rgba(210, 153, 34, 0.1);
+    --reserved-border: rgba(210, 153, 34, 0.3);
+    --reserved-text: #d29922;
+
+    /* Dimensions */
+    --nav-width: 300px;
+    --radius-card: 8px;
+    --radius-sm: 6px;
+    --radius-xs: 4px;
+
+    /* Typography */
+    --font-ui: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-code: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.6;
+    display: flex;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--color-primary-bright);
+    text-decoration: underline;
+}
+
+code, .font-mono {
+    font-family: var(--font-code);
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bg-surface-3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* ===== Navigation Drawer ===== */
+.nav-drawer {
+    width: var(--nav-width);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background-color: var(--bg-surface);
+    border-right: 1px solid var(--border-color);
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.nav-content {
+    padding: 20px;
+}
+
+/* Nav Header */
+.nav-header {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-header h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-code);
+}
+
+.nav-header .subtitle {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-family: var(--font-code);
+}
+
+/* Search Box */
+.nav-search {
+    margin-bottom: 20px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 8px 12px 8px 36px;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-family: var(--font-ui);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-dim);
+}
+
+.search-wrapper {
+    position: relative;
+}
+
+.search-wrapper .material-symbols-rounded {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+/* Nav Sections */
+.nav-section {
+    margin-bottom: 24px;
+}
+
+.nav-section h3 {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin: 0 0 8px 0;
+    padding: 0 8px;
+    font-weight: 600;
+}
+
+/* Nav Links */
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    margin-bottom: 2px;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    transition: all 0.15s ease;
+}
+
+.nav-link:hover {
+    background-color: var(--bg-surface-2);
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+.nav-link.active {
+    background-color: var(--color-primary-dim);
+    color: var(--color-primary);
+}
+
+.nav-link .material-symbols-rounded {
+    font-size: 18px;
+    opacity: 0.7;
+}
+
+.nav-link.deprecated {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* Nested Nav Items */
+.nav-nested {
+    margin-left: 20px;
+    padding-left: 12px;
+    border-left: 1px solid var(--border-color);
+}
+
+.nav-nested .nav-link {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+}
+
+/* Method Nav Items */
+.nav-link-method {
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+}
+
+.nav-link-method .material-symbols-rounded {
+    font-size: 14px;
+}
+
+.nav-method-badge {
+    margin-left: auto;
+    font-size: 0.55rem;
+    font-weight: 600;
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: rgba(97, 175, 239, 0.15);
+    color: #61afef;
+    text-transform: uppercase;
+}
+
+/* ===== Main Content ===== */
+.main-content {
+    margin-left: var(--nav-width);
+    flex: 1;
+    padding: 40px 48px;
+    max-width: calc(100% - var(--nav-width));
+}
+
+/* Page Header */
+.page-header {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.page-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-code);
+    margin: 0 0 8px 0;
+}
+
+.page-header .proto-path {
+    display: inline-block;
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: var(--bg-surface-2);
+    padding: 4px 12px;
+    border-radius: 100px;
+}
+
+/* ===== Cards ===== */
+.card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    margin-bottom: 32px;
+    overflow: hidden;
+}
+
+.card.deprecated {
+    opacity: 0.7;
+    border-left: 3px solid var(--badge-deprecated-text);
+}
+
+/* Card Header */
+.card-header {
+    padding: 16px 20px;
+    background-color: var(--bg-surface-2);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-title .material-symbols-rounded {
+    font-size: 22px;
+    color: var(--color-primary);
+}
+
+.card-title h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-code);
+}
+
+.card-title .deprecated-badge {
+    margin-left: 8px;
+}
+
+.card-subtitle {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-family: var(--font-code);
+}
+
+/* Card Body */
+.card-body {
+    padding: 20px;
+}
+
+.description {
+    color: var(--text-main);
+    margin: 0 0 20px 0;
+    line-height: 1.7;
+}
+
+/* ===== Service Methods ===== */
+.method-block {
+    margin-bottom: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-body);
+    overflow: hidden;
+}
+
+.method-block.deprecated {
+    border-left: 3px solid var(--badge-deprecated-text);
+    opacity: 0.8;
+}
+
+.method-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--bg-surface);
+    cursor: pointer;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.15s;
+    list-style: none;
+}
+
+.method-header::-webkit-details-marker {
+    display: none;
+}
+
+.method-block[open] .method-header {
+    border-bottom-color: var(--border-color);
+    background: var(--bg-surface-2);
+}
+
+.method-header:hover {
+    background: var(--bg-surface-2);
+}
+
+/* Method Badges */
+.badge {
+    font-family: var(--font-code);
+    font-weight: 600;
+    font-size: 0.65rem;
+    padding: 3px 8px;
+    border-radius: var(--radius-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.badge-unary {
+    background: var(--badge-unary-bg);
+    color: var(--badge-unary-text);
+    border: 1px solid var(--badge-unary-border);
+}
+
+.badge-stream {
+    background: var(--badge-stream-bg);
+    color: var(--badge-stream-text);
+    border: 1px solid var(--badge-stream-border);
+}
+
+.badge-deprecated {
+    background: var(--badge-deprecated-bg);
+    color: var(--badge-deprecated-text);
+    border: 1px solid var(--badge-deprecated-border);
+}
+
+.method-name {
+    font-family: var(--font-code);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-code);
+    flex: 1;
+}
+
+.method-desc-short {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 40%;
+}
+
+.method-chevron {
+    font-size: 18px;
+    color: var(--text-muted);
+    transition: transform 0.2s;
+}
+
+.method-block[open] .method-chevron {
+    transform: rotate(180deg);
+}
+
+/* Method Details */
+.method-details {
+    padding: 16px 20px;
+    background: var(--bg-body);
+}
+
+.method-details .description {
+    margin-bottom: 16px;
+}
+
+/* I/O Grid */
+.io-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.io-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+}
+
+.io-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: block;
+    font-weight: 600;
+}
+
+.type-pill {
+    font-family: var(--font-code);
+    color: var(--color-primary);
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.type-pill .material-symbols-rounded {
+    font-size: 16px;
+    opacity: 0.6;
+}
+
+.type-pill.streaming::before {
+    content: 'stream';
+    font-size: 0.7rem;
+    font-style: italic;
+    color: var(--color-accent);
+    margin-right: 4px;
+}
+
+/* ===== Protocol Tabs (gRPC/REST) ===== */
+.protocol-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0;
+}
+
+.protocol-tab {
+    padding: 8px 16px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-bottom: -1px;
+}
+
+.protocol-tab:hover {
+    color: var(--text-main);
+    background: var(--bg-surface);
+}
+
+.protocol-tab.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+.protocol-content {
+    display: none;
+}
+
+.protocol-content.active {
+    display: block;
+}
+
+/* ===== REST Styles ===== */
+.rest-endpoint {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+}
+
+.rest-endpoint.additional {
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    background: var(--bg-surface-2);
+}
+
+.rest-method {
+    font-family: var(--font-code);
+    font-weight: 700;
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: var(--radius-xs);
+    text-transform: uppercase;
+}
+
+.rest-method-get {
+    background: rgba(97, 175, 239, 0.15);
+    color: #61afef;
+    border: 1px solid rgba(97, 175, 239, 0.3);
+}
+
+.rest-method-post {
+    background: rgba(152, 195, 121, 0.15);
+    color: #98c379;
+    border: 1px solid rgba(152, 195, 121, 0.3);
+}
+
+.rest-method-put {
+    background: rgba(229, 192, 123, 0.15);
+    color: #e5c07b;
+    border: 1px solid rgba(229, 192, 123, 0.3);
+}
+
+.rest-method-patch {
+    background: rgba(198, 120, 221, 0.15);
+    color: #c678dd;
+    border: 1px solid rgba(198, 120, 221, 0.3);
+}
+
+.rest-method-delete {
+    background: rgba(224, 108, 117, 0.15);
+    color: #e06c75;
+    border: 1px solid rgba(224, 108, 117, 0.3);
+}
+
+.rest-pattern {
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    color: var(--text-code);
+    background: none;
+    padding: 0;
+}
+
+.rest-section {
+    margin-bottom: 20px;
+}
+
+.rest-section:last-child {
+    margin-bottom: 0;
+}
+
+.rest-section-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin: 0 0 10px 0;
+}
+
+/* HTTP Method Badge in header */
+.badge-http {
+    font-size: 0.6rem;
+    padding: 2px 6px;
+}
+
+.badge-get {
+    background: rgba(97, 175, 239, 0.15);
+    color: #61afef;
+    border: 1px solid rgba(97, 175, 239, 0.3);
+}
+
+.badge-post {
+    background: rgba(152, 195, 121, 0.15);
+    color: #98c379;
+    border: 1px solid rgba(152, 195, 121, 0.3);
+}
+
+.badge-put {
+    background: rgba(229, 192, 123, 0.15);
+    color: #e5c07b;
+    border: 1px solid rgba(229, 192, 123, 0.3);
+}
+
+.badge-patch {
+    background: rgba(198, 120, 221, 0.15);
+    color: #c678dd;
+    border: 1px solid rgba(198, 120, 221, 0.3);
+}
+
+.badge-delete {
+    background: rgba(224, 108, 117, 0.15);
+    color: #e06c75;
+    border: 1px solid rgba(224, 108, 117, 0.3);
+}
+
+/* ===== Markdown Styles ===== */
+.md-paragraph {
+    margin: 0 0 12px 0;
+}
+
+.md-paragraph:last-child {
+    margin-bottom: 0;
+}
+
+.md-inline-code {
+    background: var(--bg-surface-2);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: var(--font-code);
+    font-size: 0.85em;
+    color: var(--text-code);
+}
+
+.md-code-block {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    margin: 12px 0;
+    overflow-x: auto;
+}
+
+.md-code-block code {
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+    color: var(--text-code);
+}
+
+.md-link {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.md-link:hover {
+    text-decoration: underline;
+}
+
+/* Markdown Headers */
+.md-h2 {
+    margin: 20px 0 12px 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-main);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+}
+
+.md-h3 {
+    margin: 16px 0 10px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.md-h4 {
+    margin: 12px 0 8px 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Markdown Lists */
+.md-ul, .md-ol {
+    margin: 12px 0;
+    padding-left: 24px;
+}
+
+.md-ul li, .md-ol li {
+    margin: 6px 0;
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+.md-ul {
+    list-style-type: disc;
+}
+
+.md-ol {
+    list-style-type: decimal;
+}
+
+/* Markdown Tables */
+.md-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.9rem;
+}
+
+.md-table th,
+.md-table td {
+    padding: 10px 14px;
+    text-align: left;
+    border: 1px solid var(--border-color);
+}
+
+.md-table th {
+    background: var(--bg-surface-2);
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.md-table td {
+    background: var(--bg-surface);
+    color: var(--text-main);
+}
+
+.md-table tbody tr:hover td {
+    background: var(--bg-surface-2);
+}
+
+.md-table code {
+    background: var(--bg-surface-3);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: var(--font-code);
+    font-size: 0.85em;
+}
+
+/* Legacy classes for compatibility */
+.md-header {
+    margin: 16px 0 8px 0;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+h3.md-header { font-size: 1.1rem; }
+h4.md-header { font-size: 1rem; }
+h5.md-header { font-size: 0.9rem; }
+
+.md-list {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.md-list-item {
+    margin: 4px 0;
+    color: var(--text-main);
+}
+
+/* ===== Response Body Notice ===== */
+.rest-response-notice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: rgba(229, 192, 123, 0.1);
+    border: 1px solid rgba(229, 192, 123, 0.3);
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+    font-size: 0.8rem;
+    color: #e5c07b;
+}
+
+.rest-response-notice .material-symbols-rounded {
+    font-size: 18px;
+}
+
+.rest-response-notice code {
+    background: rgba(229, 192, 123, 0.15);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+}
+
+/* ===== Streaming Notices (REST) ===== */
+.rest-streaming-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+}
+
+.rest-streaming-notice .material-symbols-rounded {
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.rest-streaming-notice div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.rest-streaming-notice strong {
+    font-weight: 600;
+}
+
+.rest-streaming-notice span {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.rest-streaming-websocket {
+    background: rgba(198, 120, 221, 0.1);
+    border: 1px solid rgba(198, 120, 221, 0.3);
+    color: #c678dd;
+}
+
+.rest-streaming-websocket .material-symbols-rounded {
+    color: #c678dd;
+}
+
+.rest-streaming-sse {
+    background: rgba(97, 175, 239, 0.1);
+    border: 1px solid rgba(97, 175, 239, 0.3);
+    color: #61afef;
+}
+
+.rest-streaming-sse .material-symbols-rounded {
+    color: #61afef;
+}
+
+.badge-websocket {
+    background: rgba(198, 120, 221, 0.15);
+    color: #c678dd;
+    border: 1px solid rgba(198, 120, 221, 0.3);
+    font-size: 0.6rem;
+    padding: 2px 8px;
+    margin-left: auto;
+}
+
+.badge-sse {
+    background: rgba(97, 175, 239, 0.15);
+    color: #61afef;
+    border: 1px solid rgba(97, 175, 239, 0.3);
+    font-size: 0.6rem;
+    padding: 2px 8px;
+    margin-left: auto;
+}
+
+/* ===== JSON Example Blocks ===== */
+.example-section {
+    margin-top: 16px;
+}
+
+.example-block {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.example-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--bg-surface-2);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.example-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xs);
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-family: var(--font-ui);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.copy-btn:hover {
+    background: var(--bg-surface-3);
+    color: var(--text-main);
+    border-color: var(--text-muted);
+}
+
+.copy-btn.copied {
+    color: var(--color-success);
+    border-color: var(--color-success);
+}
+
+.copy-btn .material-symbols-rounded {
+    font-size: 14px;
+}
+
+.example-code {
+    padding: 12px 16px;
+    margin: 0;
+    overflow-x: auto;
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-code);
+    white-space: pre;
+}
+
+/* JSON Syntax Highlighting */
+.json-key {
+    color: #79c0ff;
+}
+
+.json-string {
+    color: #a5d6ff;
+}
+
+.json-number {
+    color: #79c0ff;
+}
+
+.json-boolean {
+    color: #ff7b72;
+}
+
+.json-null {
+    color: #ff7b72;
+}
+
+/* Collapsible example blocks */
+.example-block.collapsed .example-code {
+    display: none;
+}
+
+.example-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xs);
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-family: var(--font-ui);
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-right: 8px;
+}
+
+.example-toggle:hover {
+    background: var(--bg-surface-3);
+    color: var(--text-main);
+    border-color: var(--text-muted);
+}
+
+.example-toggle .material-symbols-rounded {
+    font-size: 14px;
+    transition: transform 0.2s;
+}
+
+.example-block.collapsed .example-toggle .material-symbols-rounded {
+    transform: rotate(-90deg);
+}
+
+.example-header-actions {
+    display: flex;
+    align-items: center;
+}
+
+/* ===== Schema Tables ===== */
+.schema-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.schema-table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--bg-surface-2);
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.schema-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: top;
+}
+
+.schema-table tr:last-child td {
+    border-bottom: none;
+}
+
+.schema-table tr:hover {
+    background: var(--bg-surface-2);
+}
+
+.schema-table tr.deprecated {
+    opacity: 0.6;
+}
+
+.schema-table tr.deprecated .field-name {
+    text-decoration: line-through;
+}
+
+/* Field Styling */
+.field-name {
+    font-family: var(--font-code);
+    font-weight: 600;
+    color: var(--text-code);
+}
+
+.field-number {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.field-type {
+    font-family: var(--font-code);
+    color: var(--color-secondary);
+    font-size: 0.8rem;
+}
+
+.field-type a {
+    color: var(--color-secondary);
+}
+
+.field-type a:hover {
+    color: var(--color-primary-bright);
+}
+
+/* Field Meta Tags */
+.field-meta {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+}
+
+.meta-tag {
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    border-radius: var(--radius-xs);
+    font-weight: 500;
+}
+
+.meta-tag.required {
+    background: var(--badge-required-bg);
+    color: var(--badge-required-text);
+}
+
+.meta-tag.repeated {
+    background: var(--badge-repeated-bg);
+    color: var(--badge-repeated-text);
+}
+
+.meta-tag.optional {
+    background: var(--badge-optional-bg);
+    color: var(--badge-optional-text);
+}
+
+.meta-tag.deprecated {
+    background: var(--badge-deprecated-bg);
+    color: var(--badge-deprecated-text);
+}
+
+.meta-tag.map {
+    background: rgba(210, 168, 255, 0.1);
+    color: var(--color-accent);
+}
+
+/* Validation Tags */
+.validation-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.validation-tag {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: var(--radius-xs);
+    background: var(--validation-bg);
+    color: var(--validation-text);
+    border: 1px solid var(--validation-border);
+    font-family: var(--font-code);
+}
+
+/* ===== OneOf Groups ===== */
+.oneof-group {
+    margin: 16px 0;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    overflow: hidden;
+}
+
+.oneof-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--bg-surface-2);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.oneof-indicator {
+    width: 3px;
+    height: 18px;
+    background: linear-gradient(180deg, var(--color-primary), var(--color-accent));
+    border-radius: 2px;
+}
+
+.oneof-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.oneof-name {
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-code);
+}
+
+.oneof-hint {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.oneof-fields {
+    padding: 0;
+}
+
+.oneof-fields .schema-table {
+    margin: 0;
+}
+
+.oneof-field-row {
+    position: relative;
+}
+
+.oneof-field-row td:first-child {
+    padding-left: 28px !important;
+}
+
+.oneof-field-row td:first-child::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--color-primary), var(--color-accent));
+    opacity: 0.3;
+}
+
+.oneof-field-row:last-child td:first-child::before {
+    bottom: 50%;
+}
+
+/* ===== Reserved Section ===== */
+.reserved-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--reserved-bg);
+    border-top: 1px solid var(--reserved-border);
+    font-size: 0.8rem;
+}
+
+.reserved-section .material-symbols-rounded {
+    font-size: 18px;
+    color: var(--reserved-text);
+}
+
+.reserved-label {
+    font-weight: 600;
+    color: var(--reserved-text);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.7rem;
+    margin-right: 8px;
+}
+
+.reserved-values {
+    color: var(--text-muted);
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+}
+
+/* ===== Enum Values ===== */
+.enum-value-name {
+    font-family: var(--font-code);
+    color: var(--color-accent);
+    font-weight: 500;
+}
+
+.enum-value-number {
+    font-family: var(--font-code);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* ===== Message Example Section ===== */
+.message-example {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.message-example-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+}
+
+.empty-state .material-symbols-rounded {
+    font-size: 48px;
+    opacity: 0.3;
+    margin-bottom: 12px;
+}
+
+/* ===== No Results ===== */
+.no-results {
+    padding: 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+    body {
+        flex-direction: column;
+    }
+
+    .nav-drawer {
+        position: relative;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .main-content {
+        margin-left: 0;
+        max-width: 100%;
+        padding: 24px;
+    }
+
+    .io-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .method-desc-short {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-header h1 {
+        font-size: 1.25rem;
+    }
+
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .method-header {
+        flex-wrap: wrap;
+    }
+
+    .schema-table {
+        font-size: 0.8rem;
+    }
+
+    .schema-table th,
+    .schema-table td {
+        padding: 8px 10px;
+    }
+}
+
+/* ===== Utility Classes ===== */
+.hidden {
+    display: none !important;
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.font-mono {
+    font-family: var(--font-code);
+}
+
+/* ===== Selection ===== */
+::selection {
+    background: var(--color-primary-dim);
+    color: var(--text-code);
+}
+
+    </style>
+</head>
+<body>
+    <nav class="nav-drawer">
+        <div class="nav-content">
+            
+<div class="nav-header">
+    <h2>API Reference</h2>
+    <div class="subtitle">doc.v1</div>
+</div>
+
+<div class="nav-search">
+    <div class="search-wrapper">
+        <span class="material-symbols-rounded">search</span>
+        <input type="text" class="search-input" id="nav-search" placeholder="Search...">
+    </div>
+</div>
+
+
+
+
+<div class="nav-section" data-section="messages">
+    <h3>Messages</h3>
+    
+    
+<a href="#doc-v1-fieldoptions" class="nav-link" data-name="fieldoptions">
+    <span class="material-symbols-rounded">data_object</span>
+    FieldOptions
+</a>
+
+
+    
+</div>
+
+
+
+<div class="nav-section" data-section="enums">
+    <h3>Enums</h3>
+    
+    <a href="#doc-v1-format" class="nav-link" data-name="format">
+        <span class="material-symbols-rounded">list</span>
+        Format
+    </a>
+    
+</div>
+
+
+        </div>
+    </nav>
+    <main class="main-content">
+        
+<header class="page-header">
+    <h1>doc/v1/doc.proto</h1>
+    <span class="proto-path">package doc.v1</span>
+</header>
+
+
+
+
+
+<section class="card" id="doc-v1-fieldoptions">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="material-symbols-rounded" style="color: var(--color-secondary)">data_object</span>
+            <h2>FieldOptions</h2>
+            
+        </div>
+        <span class="card-subtitle">doc.v1.FieldOptions</span>
+    </div>
+    <div class="card-body">
+        <div class="description"><p class="md-paragraph">Field documentation options.</p></div>
+
+        
+        
+        <table class="schema-table">
+            <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+            
+            
+<tr class="">
+    <td>
+        <div class="field-name">required</div>
+        <div class="field-number">id: 1</div>
+        
+    </td>
+    <td>
+        <div class="field-type">bool</div>
+        <div class="field-meta">
+            
+            
+            <span class="meta-tag optional">optional</span>
+            
+            
+        </div>
+    </td>
+    <td>
+        <div><p class="md-paragraph">Mark field as required.</p></div>
+        
+    </td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <div class="field-name">output_only</div>
+        <div class="field-number">id: 2</div>
+        <div class="field-number">json: outputOnly</div>
+    </td>
+    <td>
+        <div class="field-type">bool</div>
+        <div class="field-meta">
+            
+            
+            <span class="meta-tag optional">optional</span>
+            
+            
+        </div>
+    </td>
+    <td>
+        <div><p class="md-paragraph">Mark field as output-only (set by server, read-only for clients).</p></div>
+        
+    </td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <div class="field-name">immutable</div>
+        <div class="field-number">id: 3</div>
+        
+    </td>
+    <td>
+        <div class="field-type">bool</div>
+        <div class="field-meta">
+            
+            
+            <span class="meta-tag optional">optional</span>
+            
+            
+        </div>
+    </td>
+    <td>
+        <div><p class="md-paragraph">Mark field as immutable (can only be set on create).</p></div>
+        
+    </td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <div class="field-name">example</div>
+        <div class="field-number">id: 20</div>
+        
+    </td>
+    <td>
+        <div class="field-type">string</div>
+        <div class="field-meta">
+            
+            
+            <span class="meta-tag optional">optional</span>
+            
+            
+        </div>
+    </td>
+    <td>
+        <div><p class="md-paragraph">Example value (overrides auto-generated).</p></div>
+        
+    </td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <div class="field-name">min</div>
+        <div class="field-number">id: 30</div>
+        
+    </td>
+    <td>
+        <div class="field-type">double</div>
+        <div class="field-meta">
+            
+            
+            <span class="meta-tag optional">optional</span>
+            
+            
+        </div>
+    </td>
+    <td>
+        <div><p class="md-paragraph">Numeric constraints (for int32, int64, float, double, etc.).</p></div>
+        
+    </td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <div class="field-name">max</div>
+        <div class="field-number">id: 31</div>
+        
+    </td>
+    <td>
+        <div class="field-type">double</div>
+        <div class="field-meta">
+            
+            
+            <span class="meta-tag optional">optional</span>
+            
+            
+        </div>
+    </td>
+    <td>
+        <div></div>
+        
+    </td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <div class="field-name">min_length</div>
+        <div class="field-number">id: 32</div>
+        <div class="field-number">json: minLength</div>
+    </td>
+    <td>
+        <div class="field-type">int32</div>
+        <div class="field-meta">
+            
+            
+            <span class="meta-tag optional">optional</span>
+            
+            
+        </div>
+    </td>
+    <td>
+        <div><p class="md-paragraph">Length constraints (for string, bytes, repeated fields).</p></div>
+        
+    </td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <div class="field-name">max_length</div>
+        <div class="field-number">id: 33</div>
+        <div class="field-number">json: maxLength</div>
+    </td>
+    <td>
+        <div class="field-type">int32</div>
+        <div class="field-meta">
+            
+            
+            <span class="meta-tag optional">optional</span>
+            
+            
+        </div>
+    </td>
+    <td>
+        <div></div>
+        
+    </td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <div class="field-name">pattern</div>
+        <div class="field-number">id: 34</div>
+        
+    </td>
+    <td>
+        <div class="field-type">string</div>
+        <div class="field-meta">
+            
+            
+            <span class="meta-tag optional">optional</span>
+            
+            
+        </div>
+    </td>
+    <td>
+        <div><p class="md-paragraph">Regex pattern (for string fields).</p></div>
+        
+    </td>
+</tr>
+
+            
+            </tbody>
+        </table>
+        
+
+        
+        
+<div class="oneof-group">
+    <div class="oneof-header">
+        <span class="oneof-indicator"></span>
+        <span class="oneof-label">oneof</span>
+        <span class="oneof-name">format_spec</span>
+        <span class="oneof-hint">— select one</span>
+    </div>
+    <div class="oneof-fields">
+        <table class="schema-table">
+            <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+            
+            
+<tr class="oneof-field-row ">
+    <td>
+        <div class="field-name">format</div>
+        <div class="field-number">id: 10</div>
+    </td>
+    <td>
+        <div class="field-type"><a href="#doc-v1-format">Format</a></div>
+        
+    </td>
+    <td>
+        <div><p class="md-paragraph">Well-known format with IDE autocompletion.</p></div>
+        
+    </td>
+</tr>
+
+            
+            
+<tr class="oneof-field-row ">
+    <td>
+        <div class="field-name">custom_format</div>
+        <div class="field-number">id: 11</div>
+    </td>
+    <td>
+        <div class="field-type">string</div>
+        
+    </td>
+    <td>
+        <div><p class="md-paragraph">Custom format string for non-standard formats.</p></div>
+        
+    </td>
+</tr>
+
+            
+            </tbody>
+        </table>
+    </div>
+</div>
+
+        
+        
+
+        
+
+        <div class="message-example">
+            <div class="message-example-title">Example</div>
+            
+
+<div class="example-section">
+    <div class="example-block collapsed" data-example-id="msg-doc-v1-fieldoptions">
+        <div class="example-header">
+            <span class="example-title">JSON</span>
+            <div class="example-header-actions">
+                <button class="example-toggle" data-toggle-target="msg-doc-v1-fieldoptions">
+                    <span class="material-symbols-rounded">expand_more</span>
+                    Show
+                </button>
+                <button class="copy-btn" data-copy-target="msg-doc-v1-fieldoptions">
+                    <span class="material-symbols-rounded">content_copy</span>
+                    Copy
+                </button>
+            </div>
+        </div>
+        <pre class="example-code" id="msg-doc-v1-fieldoptions">{
+  <span class="json-key">"example"</span>: <span class="json-string">"string"</span>,
+  <span class="json-key">"format"</span>: <span class="json-string">"Format_VALUE"</span>,
+  <span class="json-key">"immutable"</span>: <span class="json-boolean">true</span>,
+  <span class="json-key">"max"</span>: <span class="json-number">0</span>,
+  <span class="json-key">"maxLength"</span>: <span class="json-number">0</span>,
+  <span class="json-key">"min"</span>: <span class="json-number">0</span>,
+  <span class="json-key">"minLength"</span>: <span class="json-number">0</span>,
+  <span class="json-key">"outputOnly"</span>: <span class="json-boolean">true</span>,
+  <span class="json-key">"pattern"</span>: <span class="json-string">"string"</span>,
+  <span class="json-key">"required"</span>: <span class="json-boolean">true</span>
+}</pre>
+    </div>
+</div>
+
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card" id="doc-v1-format">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="material-symbols-rounded" style="color: var(--color-accent)">list</span>
+            <h2>Format</h2>
+            
+        </div>
+        <span class="card-subtitle">doc.v1.Format</span>
+    </div>
+    <div class="card-body">
+        <div class="description"><p class="md-paragraph">Well-known field formats.</p><p class="md-paragraph">Provide IDE autocompletion and meaningful example generation.</p></div>
+
+        
+        <table class="schema-table">
+            <thead><tr><th>Name</th><th>Number</th><th>Description</th></tr></thead>
+            <tbody>
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_UNSPECIFIED</span>
+        
+    </td>
+    <td><span class="enum-value-number">0</span></td>
+    <td></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_UUID</span>
+        
+    </td>
+    <td><span class="enum-value-number">1</span></td>
+    <td><p class="md-paragraph">String formats</p></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_EMAIL</span>
+        
+    </td>
+    <td><span class="enum-value-number">2</span></td>
+    <td></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_URI</span>
+        
+    </td>
+    <td><span class="enum-value-number">3</span></td>
+    <td></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_HOSTNAME</span>
+        
+    </td>
+    <td><span class="enum-value-number">4</span></td>
+    <td></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_SLUG</span>
+        
+    </td>
+    <td><span class="enum-value-number">5</span></td>
+    <td></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_DATE</span>
+        
+    </td>
+    <td><span class="enum-value-number">10</span></td>
+    <td><p class="md-paragraph">Date/Time formats</p></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_DATE_TIME</span>
+        
+    </td>
+    <td><span class="enum-value-number">11</span></td>
+    <td></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_TIME</span>
+        
+    </td>
+    <td><span class="enum-value-number">12</span></td>
+    <td></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_DURATION</span>
+        
+    </td>
+    <td><span class="enum-value-number">13</span></td>
+    <td></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_IPV4</span>
+        
+    </td>
+    <td><span class="enum-value-number">20</span></td>
+    <td><p class="md-paragraph">Network formats</p></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_IPV6</span>
+        
+    </td>
+    <td><span class="enum-value-number">21</span></td>
+    <td></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_MAC</span>
+        
+    </td>
+    <td><span class="enum-value-number">22</span></td>
+    <td></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_CIDR</span>
+        
+    </td>
+    <td><span class="enum-value-number">23</span></td>
+    <td></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_PHONE</span>
+        
+    </td>
+    <td><span class="enum-value-number">30</span></td>
+    <td><p class="md-paragraph">Identifiers</p></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_CREDIT_CARD</span>
+        
+    </td>
+    <td><span class="enum-value-number">31</span></td>
+    <td></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_IBAN</span>
+        
+    </td>
+    <td><span class="enum-value-number">32</span></td>
+    <td></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_BIC</span>
+        
+    </td>
+    <td><span class="enum-value-number">33</span></td>
+    <td></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_BYTE</span>
+        
+    </td>
+    <td><span class="enum-value-number">40</span></td>
+    <td><p class="md-paragraph">Encoding</p></td>
+</tr>
+
+            
+            
+<tr class="">
+    <td>
+        <span class="enum-value-name">FORMAT_HEX</span>
+        
+    </td>
+    <td><span class="enum-value-number">41</span></td>
+    <td></td>
+</tr>
+
+            
+            </tbody>
+        </table>
+        
+
+        
+    </div>
+</section>
+
+
+
+    </main>
+    <script>
+(function() {
+    'use strict';
+
+    // ===== Search =====
+    function setupSearch() {
+        const searchInput = document.getElementById('nav-search');
+        if (!searchInput) return;
+
+        searchInput.addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase().trim();
+            const links = document.querySelectorAll('.nav-link');
+
+            links.forEach(function(link) {
+                const name = link.getAttribute('data-name') || '';
+                const parent = link.closest('.nav-nested');
+
+                if (query === '' || name.includes(query)) {
+                    link.classList.remove('hidden');
+                    if (parent) parent.classList.remove('hidden');
+                } else {
+                    link.classList.add('hidden');
+                }
+            });
+
+            // Show nested containers if any child is visible
+            document.querySelectorAll('.nav-nested').forEach(function(nested) {
+                const visibleChildren = nested.querySelectorAll('.nav-link:not(.hidden)');
+                if (visibleChildren.length > 0) {
+                    nested.classList.remove('hidden');
+                }
+            });
+        });
+    }
+
+    // ===== Scroll Spy =====
+    function setupScrollSpy() {
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function updateActiveNav() {
+            const scrollPos = window.scrollY + 100;
+
+            sections.forEach(function(section) {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+
+                if (scrollPos >= top && scrollPos < top + height) {
+                    navLinks.forEach(function(link) {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+        updateActiveNav();
+    }
+
+    // ===== Protocol Tabs =====
+    function setupProtocolTabs() {
+        document.querySelectorAll('.protocol-tab').forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                const tabsContainer = tab.parentElement;
+                const methodDetails = tabsContainer.parentElement;
+                const tabName = tab.getAttribute('data-tab');
+
+                // Update active tab
+                tabsContainer.querySelectorAll('.protocol-tab').forEach(function(t) {
+                    t.classList.remove('active');
+                });
+                tab.classList.add('active');
+
+                // Update active content
+                methodDetails.querySelectorAll('.protocol-content').forEach(function(content) {
+                    content.classList.remove('active');
+                });
+                const targetContent = methodDetails.querySelector('.protocol-content[data-tab-content="' + tabName + '"]');
+                if (targetContent) {
+                    targetContent.classList.add('active');
+                }
+            });
+        });
+    }
+
+    // ===== Example Toggles =====
+    function setupExampleToggles() {
+        document.querySelectorAll('.example-toggle').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const targetId = btn.getAttribute('data-toggle-target');
+                const block = document.querySelector('.example-block[data-example-id="' + targetId + '"]');
+                if (block) {
+                    const isCollapsed = block.classList.contains('collapsed');
+                    if (isCollapsed) {
+                        block.classList.remove('collapsed');
+                        btn.innerHTML = '<span class="material-symbols-rounded">expand_more</span>Hide';
+                    } else {
+                        block.classList.add('collapsed');
+                        btn.innerHTML = '<span class="material-symbols-rounded">expand_more</span>Show';
+                    }
+                }
+            });
+        });
+    }
+
+    // ===== Copy Buttons =====
+    function setupCopyButtons() {
+        document.querySelectorAll('.copy-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const targetId = btn.getAttribute('data-copy-target');
+                const target = document.getElementById(targetId);
+                if (target) {
+                    navigator.clipboard.writeText(target.textContent).then(function() {
+                        btn.classList.add('copied');
+                        const originalHtml = btn.innerHTML;
+                        btn.innerHTML = '<span class="material-symbols-rounded">check</span> Copied';
+                        setTimeout(function() {
+                            btn.classList.remove('copied');
+                            btn.innerHTML = originalHtml;
+                        }, 2000);
+                    });
+                }
+            });
+        });
+    }
+
+    // ===== Initialize =====
+    document.addEventListener('DOMContentLoaded', function() {
+        setupSearch();
+        setupScrollSpy();
+        setupProtocolTabs();
+        setupExampleToggles();
+        setupCopyButtons();
+    });
+})();
+
+    </script>
+</body>
+</html>

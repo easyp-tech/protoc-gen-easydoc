@@ -1,0 +1,863 @@
+{
+  "file": "examples/with_doc_annotations.proto",
+  "package": "examples.doc",
+  "services": [
+    {
+      "name": "AccountService",
+      "full_name": "examples.doc.AccountService",
+      "description": "AccountService manages user accounts.",
+      "methods": [
+        {
+          "name": "CreateAccount",
+          "description": "CreateAccount registers a new user account.",
+          "input": {
+            "name": "CreateAccountRequest",
+            "full_name": "examples.doc.CreateAccountRequest"
+          },
+          "output": {
+            "name": "CreateAccountResponse",
+            "full_name": "examples.doc.CreateAccountResponse"
+          }
+        },
+        {
+          "name": "GetAccount",
+          "description": "GetAccount retrieves account details by ID.",
+          "input": {
+            "name": "GetAccountRequest",
+            "full_name": "examples.doc.GetAccountRequest"
+          },
+          "output": {
+            "name": "GetAccountResponse",
+            "full_name": "examples.doc.GetAccountResponse"
+          }
+        },
+        {
+          "name": "UpdateAccount",
+          "description": "UpdateAccount modifies account settings.",
+          "input": {
+            "name": "UpdateAccountRequest",
+            "full_name": "examples.doc.UpdateAccountRequest"
+          },
+          "output": {
+            "name": "UpdateAccountResponse",
+            "full_name": "examples.doc.UpdateAccountResponse"
+          }
+        },
+        {
+          "name": "ListAccounts",
+          "description": "ListAccounts returns a paginated list of accounts.",
+          "input": {
+            "name": "ListAccountsRequest",
+            "full_name": "examples.doc.ListAccountsRequest"
+          },
+          "output": {
+            "name": "ListAccountsResponse",
+            "full_name": "examples.doc.ListAccountsResponse"
+          }
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "name": "CreateAccountRequest",
+      "full_name": "examples.doc.CreateAccountRequest",
+      "description": "CreateAccountRequest contains data for creating a new account.",
+      "fields": [
+        {
+          "name": "username",
+          "number": 1,
+          "type": "string",
+          "label": "optional",
+          "description": "Unique username for the account.",
+          "json_name": "username",
+          "doc": {
+            "required": true,
+            "min_length": 3,
+            "max_length": 32,
+            "pattern": "^[a-z][a-z0-9_-]*$"
+          }
+        },
+        {
+          "name": "email",
+          "number": 2,
+          "type": "string",
+          "label": "optional",
+          "description": "Email address for account verification and notifications.",
+          "json_name": "email",
+          "doc": {
+            "required": true,
+            "format": "email"
+          }
+        },
+        {
+          "name": "phone",
+          "number": 3,
+          "type": "string",
+          "label": "optional",
+          "description": "Phone number for two-factor authentication.",
+          "json_name": "phone",
+          "doc": {
+            "format": "phone"
+          }
+        },
+        {
+          "name": "password",
+          "number": 4,
+          "type": "string",
+          "label": "optional",
+          "description": "Password for the account.",
+          "json_name": "password",
+          "doc": {
+            "required": true,
+            "min_length": 8,
+            "max_length": 128
+          }
+        },
+        {
+          "name": "profile",
+          "number": 5,
+          "type": "message",
+          "type_ref": {
+            "name": "Profile",
+            "full_name": "examples.doc.Profile"
+          },
+          "label": "optional",
+          "description": "Profile information.",
+          "json_name": "profile"
+        }
+      ]
+    },
+    {
+      "name": "CreateAccountResponse",
+      "full_name": "examples.doc.CreateAccountResponse",
+      "description": "CreateAccountResponse contains the newly created account.",
+      "fields": [
+        {
+          "name": "account",
+          "number": 1,
+          "type": "message",
+          "type_ref": {
+            "name": "Account",
+            "full_name": "examples.doc.Account"
+          },
+          "label": "optional",
+          "description": "The created account.",
+          "json_name": "account"
+        }
+      ]
+    },
+    {
+      "name": "GetAccountRequest",
+      "full_name": "examples.doc.GetAccountRequest",
+      "description": "GetAccountRequest identifies an account to retrieve.",
+      "fields": [
+        {
+          "name": "account_id",
+          "number": 1,
+          "type": "string",
+          "label": "optional",
+          "description": "Account identifier.",
+          "json_name": "accountId",
+          "doc": {
+            "required": true,
+            "format": "uuid"
+          }
+        }
+      ]
+    },
+    {
+      "name": "GetAccountResponse",
+      "full_name": "examples.doc.GetAccountResponse",
+      "description": "GetAccountResponse contains the requested account.",
+      "fields": [
+        {
+          "name": "account",
+          "number": 1,
+          "type": "message",
+          "type_ref": {
+            "name": "Account",
+            "full_name": "examples.doc.Account"
+          },
+          "label": "optional",
+          "description": "The requested account.",
+          "json_name": "account"
+        }
+      ]
+    },
+    {
+      "name": "UpdateAccountRequest",
+      "full_name": "examples.doc.UpdateAccountRequest",
+      "description": "UpdateAccountRequest contains fields to update.",
+      "fields": [
+        {
+          "name": "account_id",
+          "number": 1,
+          "type": "string",
+          "label": "optional",
+          "description": "Account identifier.",
+          "json_name": "accountId",
+          "doc": {
+            "required": true,
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "email",
+          "number": 2,
+          "type": "string",
+          "label": "optional",
+          "description": "New email address (optional).",
+          "json_name": "email",
+          "doc": {
+            "format": "email"
+          }
+        },
+        {
+          "name": "phone",
+          "number": 3,
+          "type": "string",
+          "label": "optional",
+          "description": "New phone number (optional).",
+          "json_name": "phone",
+          "doc": {
+            "format": "phone"
+          }
+        },
+        {
+          "name": "profile",
+          "number": 4,
+          "type": "message",
+          "type_ref": {
+            "name": "Profile",
+            "full_name": "examples.doc.Profile"
+          },
+          "label": "optional",
+          "description": "Updated profile information.",
+          "json_name": "profile"
+        }
+      ]
+    },
+    {
+      "name": "UpdateAccountResponse",
+      "full_name": "examples.doc.UpdateAccountResponse",
+      "description": "UpdateAccountResponse contains the updated account.",
+      "fields": [
+        {
+          "name": "account",
+          "number": 1,
+          "type": "message",
+          "type_ref": {
+            "name": "Account",
+            "full_name": "examples.doc.Account"
+          },
+          "label": "optional",
+          "description": "The updated account.",
+          "json_name": "account"
+        }
+      ]
+    },
+    {
+      "name": "ListAccountsRequest",
+      "full_name": "examples.doc.ListAccountsRequest",
+      "description": "ListAccountsRequest contains pagination parameters.",
+      "fields": [
+        {
+          "name": "page_size",
+          "number": 1,
+          "type": "int32",
+          "label": "optional",
+          "description": "Maximum number of accounts to return (1-100).",
+          "json_name": "pageSize",
+          "doc": {
+            "min": 1,
+            "max": 100
+          }
+        },
+        {
+          "name": "page_token",
+          "number": 2,
+          "type": "string",
+          "label": "optional",
+          "description": "Pagination token from previous response.",
+          "json_name": "pageToken",
+          "doc": {
+            "max_length": 1024
+          }
+        },
+        {
+          "name": "status",
+          "number": 3,
+          "type": "enum",
+          "type_ref": {
+            "name": "Status",
+            "full_name": "examples.doc.Account.Status"
+          },
+          "label": "optional",
+          "description": "Filter by status.",
+          "json_name": "status"
+        }
+      ]
+    },
+    {
+      "name": "ListAccountsResponse",
+      "full_name": "examples.doc.ListAccountsResponse",
+      "description": "ListAccountsResponse contains paginated accounts.",
+      "fields": [
+        {
+          "name": "accounts",
+          "number": 1,
+          "type": "message",
+          "type_ref": {
+            "name": "Account",
+            "full_name": "examples.doc.Account"
+          },
+          "label": "repeated",
+          "description": "List of accounts.",
+          "json_name": "accounts"
+        },
+        {
+          "name": "next_page_token",
+          "number": 2,
+          "type": "string",
+          "label": "optional",
+          "description": "Token for fetching the next page.",
+          "json_name": "nextPageToken"
+        },
+        {
+          "name": "total_count",
+          "number": 3,
+          "type": "int32",
+          "label": "optional",
+          "description": "Total count of matching accounts.",
+          "json_name": "totalCount",
+          "doc": {
+            "output_only": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Account",
+      "full_name": "examples.doc.Account",
+      "description": "Account represents a user account.",
+      "fields": [
+        {
+          "name": "id",
+          "number": 1,
+          "type": "string",
+          "label": "optional",
+          "description": "Unique account identifier.",
+          "json_name": "id",
+          "doc": {
+            "output_only": true,
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "username",
+          "number": 2,
+          "type": "string",
+          "label": "optional",
+          "description": "Account username.",
+          "json_name": "username",
+          "doc": {
+            "immutable": true,
+            "min_length": 3,
+            "max_length": 32
+          }
+        },
+        {
+          "name": "email",
+          "number": 3,
+          "type": "string",
+          "label": "optional",
+          "description": "Account email address.",
+          "json_name": "email",
+          "doc": {
+            "format": "email"
+          }
+        },
+        {
+          "name": "phone",
+          "number": 4,
+          "type": "string",
+          "label": "optional",
+          "description": "Account phone number.",
+          "json_name": "phone",
+          "doc": {
+            "format": "phone"
+          }
+        },
+        {
+          "name": "status",
+          "number": 5,
+          "type": "enum",
+          "type_ref": {
+            "name": "Status",
+            "full_name": "examples.doc.Account.Status"
+          },
+          "label": "optional",
+          "description": "Current account status.",
+          "json_name": "status",
+          "doc": {
+            "output_only": true
+          }
+        },
+        {
+          "name": "created_at",
+          "number": 6,
+          "type": "string",
+          "label": "optional",
+          "description": "Account creation timestamp.",
+          "json_name": "createdAt",
+          "doc": {
+            "output_only": true,
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "updated_at",
+          "number": 7,
+          "type": "string",
+          "label": "optional",
+          "description": "Last update timestamp.",
+          "json_name": "updatedAt",
+          "doc": {
+            "output_only": true,
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "last_login_at",
+          "number": 8,
+          "type": "string",
+          "label": "optional",
+          "description": "Last login timestamp.",
+          "json_name": "lastLoginAt",
+          "doc": {
+            "output_only": true,
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "profile",
+          "number": 9,
+          "type": "message",
+          "type_ref": {
+            "name": "Profile",
+            "full_name": "examples.doc.Profile"
+          },
+          "label": "optional",
+          "description": "Profile information.",
+          "json_name": "profile"
+        }
+      ],
+      "enums": [
+        {
+          "name": "Status",
+          "full_name": "examples.doc.Account.Status",
+          "description": "Account status values.",
+          "values": [
+            {
+              "name": "STATUS_UNSPECIFIED",
+              "number": 0
+            },
+            {
+              "name": "STATUS_PENDING",
+              "number": 1
+            },
+            {
+              "name": "STATUS_ACTIVE",
+              "number": 2
+            },
+            {
+              "name": "STATUS_SUSPENDED",
+              "number": 3
+            },
+            {
+              "name": "STATUS_DELETED",
+              "number": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "full_name": "examples.doc.Profile",
+      "description": "Profile contains user profile information.",
+      "fields": [
+        {
+          "name": "display_name",
+          "number": 1,
+          "type": "string",
+          "label": "optional",
+          "description": "Display name.",
+          "json_name": "displayName",
+          "doc": {
+            "max_length": 100
+          }
+        },
+        {
+          "name": "bio",
+          "number": 2,
+          "type": "string",
+          "label": "optional",
+          "description": "Profile bio/description.",
+          "json_name": "bio",
+          "doc": {
+            "max_length": 500
+          }
+        },
+        {
+          "name": "avatar_url",
+          "number": 3,
+          "type": "string",
+          "label": "optional",
+          "description": "Profile avatar URL.",
+          "json_name": "avatarUrl",
+          "doc": {
+            "format": "uri"
+          }
+        },
+        {
+          "name": "website",
+          "number": 4,
+          "type": "string",
+          "label": "optional",
+          "description": "Personal website.",
+          "json_name": "website",
+          "doc": {
+            "format": "uri"
+          }
+        },
+        {
+          "name": "location",
+          "number": 5,
+          "type": "string",
+          "label": "optional",
+          "description": "Location (city, country).",
+          "json_name": "location",
+          "doc": {
+            "max_length": 100
+          }
+        },
+        {
+          "name": "date_of_birth",
+          "number": 6,
+          "type": "string",
+          "label": "optional",
+          "description": "Date of birth.",
+          "json_name": "dateOfBirth",
+          "doc": {
+            "format": "date"
+          }
+        },
+        {
+          "name": "social",
+          "number": 7,
+          "type": "message",
+          "type_ref": {
+            "name": "SocialLinks",
+            "full_name": "examples.doc.SocialLinks"
+          },
+          "label": "optional",
+          "description": "Social links.",
+          "json_name": "social"
+        }
+      ]
+    },
+    {
+      "name": "SocialLinks",
+      "full_name": "examples.doc.SocialLinks",
+      "description": "SocialLinks contains social media profile URLs.",
+      "fields": [
+        {
+          "name": "twitter",
+          "number": 1,
+          "type": "string",
+          "label": "optional",
+          "description": "Twitter/X profile URL.",
+          "json_name": "twitter",
+          "doc": {
+            "format": "uri"
+          }
+        },
+        {
+          "name": "linkedin",
+          "number": 2,
+          "type": "string",
+          "label": "optional",
+          "description": "LinkedIn profile URL.",
+          "json_name": "linkedin",
+          "doc": {
+            "format": "uri"
+          }
+        },
+        {
+          "name": "github",
+          "number": 3,
+          "type": "string",
+          "label": "optional",
+          "description": "GitHub profile URL.",
+          "json_name": "github",
+          "doc": {
+            "format": "uri"
+          }
+        }
+      ]
+    },
+    {
+      "name": "NetworkConfig",
+      "full_name": "examples.doc.NetworkConfig",
+      "description": "NetworkConfig demonstrates network-related formats.",
+      "fields": [
+        {
+          "name": "hostname",
+          "number": 1,
+          "type": "string",
+          "label": "optional",
+          "description": "Server hostname.",
+          "json_name": "hostname",
+          "doc": {
+            "required": true,
+            "format": "hostname"
+          }
+        },
+        {
+          "name": "ipv4_address",
+          "number": 2,
+          "type": "string",
+          "label": "optional",
+          "description": "Server IPv4 address.",
+          "json_name": "ipv4Address",
+          "doc": {
+            "format": "ipv4"
+          }
+        },
+        {
+          "name": "ipv6_address",
+          "number": 3,
+          "type": "string",
+          "label": "optional",
+          "description": "Server IPv6 address.",
+          "json_name": "ipv6Address",
+          "doc": {
+            "format": "ipv6"
+          }
+        },
+        {
+          "name": "cidr",
+          "number": 4,
+          "type": "string",
+          "label": "optional",
+          "description": "Network CIDR block.",
+          "json_name": "cidr",
+          "doc": {
+            "format": "cidr"
+          }
+        },
+        {
+          "name": "mac_address",
+          "number": 5,
+          "type": "string",
+          "label": "optional",
+          "description": "MAC address of the network interface.",
+          "json_name": "macAddress",
+          "doc": {
+            "format": "mac"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PaymentInfo",
+      "full_name": "examples.doc.PaymentInfo",
+      "description": "PaymentInfo demonstrates identifier formats.",
+      "fields": [
+        {
+          "name": "card_number",
+          "number": 1,
+          "type": "string",
+          "label": "optional",
+          "description": "Credit card number.",
+          "json_name": "cardNumber",
+          "doc": {
+            "format": "credit-card"
+          }
+        },
+        {
+          "name": "iban",
+          "number": 2,
+          "type": "string",
+          "label": "optional",
+          "description": "IBAN for bank transfers.",
+          "json_name": "iban",
+          "doc": {
+            "format": "iban"
+          }
+        },
+        {
+          "name": "bic",
+          "number": 3,
+          "type": "string",
+          "label": "optional",
+          "description": "Bank BIC/SWIFT code.",
+          "json_name": "bic",
+          "doc": {
+            "format": "bic"
+          }
+        }
+      ]
+    },
+    {
+      "name": "BinaryData",
+      "full_name": "examples.doc.BinaryData",
+      "description": "BinaryData demonstrates encoding formats.",
+      "fields": [
+        {
+          "name": "content_base64",
+          "number": 1,
+          "type": "string",
+          "label": "optional",
+          "description": "Base64 encoded binary content.",
+          "json_name": "contentBase64",
+          "doc": {
+            "format": "byte",
+            "max_length": 10485760
+          }
+        },
+        {
+          "name": "hash_hex",
+          "number": 2,
+          "type": "string",
+          "label": "optional",
+          "description": "Hexadecimal encoded hash.",
+          "json_name": "hashHex",
+          "doc": {
+            "format": "hex"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Article",
+      "full_name": "examples.doc.Article",
+      "description": "Article demonstrates slug format.",
+      "fields": [
+        {
+          "name": "id",
+          "number": 1,
+          "type": "string",
+          "label": "optional",
+          "description": "Article unique identifier.",
+          "json_name": "id",
+          "doc": {
+            "output_only": true,
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "slug",
+          "number": 2,
+          "type": "string",
+          "label": "optional",
+          "description": "URL-friendly slug for the article.",
+          "json_name": "slug",
+          "doc": {
+            "required": true,
+            "format": "slug",
+            "min_length": 3,
+            "max_length": 100
+          }
+        },
+        {
+          "name": "title",
+          "number": 3,
+          "type": "string",
+          "label": "optional",
+          "description": "Article title.",
+          "json_name": "title",
+          "doc": {
+            "required": true,
+            "max_length": 200
+          }
+        },
+        {
+          "name": "content",
+          "number": 4,
+          "type": "string",
+          "label": "optional",
+          "description": "Article content.",
+          "json_name": "content"
+        },
+        {
+          "name": "published_at",
+          "number": 5,
+          "type": "string",
+          "label": "optional",
+          "description": "Publication date.",
+          "json_name": "publishedAt",
+          "doc": {
+            "format": "date-time"
+          }
+        },
+        {
+          "name": "read_duration",
+          "number": 6,
+          "type": "string",
+          "label": "optional",
+          "description": "Time to read (e.g., \"5m\", \"300s\").",
+          "json_name": "readDuration",
+          "doc": {
+            "format": "duration"
+          }
+        }
+      ]
+    },
+    {
+      "name": "CustomFormatExample",
+      "full_name": "examples.doc.CustomFormatExample",
+      "description": "CustomFormatExample demonstrates custom format strings.",
+      "fields": [
+        {
+          "name": "sku",
+          "number": 1,
+          "type": "string",
+          "label": "optional",
+          "description": "Internal product SKU with custom format.",
+          "json_name": "sku",
+          "doc": {
+            "required": true,
+            "format": "XX-000-YYY",
+            "example": "AB-123-XYZ"
+          }
+        },
+        {
+          "name": "license_key",
+          "number": 2,
+          "type": "string",
+          "label": "optional",
+          "description": "License key with custom format.",
+          "json_name": "licenseKey",
+          "doc": {
+            "format": "XXXX-XXXX-XXXX-XXXX",
+            "example": "A1B2-C3D4-E5F6-G7H8"
+          }
+        },
+        {
+          "name": "tracking_number",
+          "number": 3,
+          "type": "string",
+          "label": "optional",
+          "description": "Tracking number with carrier-specific format.",
+          "json_name": "trackingNumber",
+          "doc": {
+            "format": "1Z999AA10123456784"
+          }
+        }
+      ]
+    }
+  ]
+}

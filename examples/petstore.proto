@@ -1,0 +1,1556 @@
+// Petstore API — comprehensive example demonstrating all protoc-gen-apidoc features.
+//
+// This example showcases:
+// - REST API with grpc-gateway (google.api.http annotations)
+// - All field types (scalar, message, enum, map, repeated, oneof)
+// - Validation rules (protoc-gen-validate)
+// - Field behaviors (google.api.field_behavior)
+// - Well-known types (Timestamp, Duration, FieldMask, Struct)
+// - Streaming RPCs (server, client, bidirectional)
+// - Nested types (messages and enums)
+// - Deprecation markers
+// - Reserved fields and values
+// - Rich documentation with Markdown
+//
+// ## Overview
+//
+// The Petstore API provides a complete pet shop management system with:
+// - **Pet management** — CRUD operations for pets
+// - **Store operations** — inventory and orders
+// - **User management** — authentication and profiles
+//
+// ## Authentication
+//
+// Most endpoints require authentication via Bearer token:
+// ```
+// Authorization: Bearer <your-token>
+// ```
+//
+// ## Rate Limiting
+//
+// API requests are limited to **1000 requests per minute** per API key.
+// See response headers for current limits:
+// - `X-RateLimit-Limit`
+// - `X-RateLimit-Remaining`
+// - `X-RateLimit-Reset`
+syntax = "proto3";
+
+package petstore.v1;
+
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "google/protobuf/duration.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/field_mask.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+import "validate/validate.proto";
+
+option go_package = "github.com/example/petstore/api/v1;petstore";
+
+// ============================================================================
+// PET SERVICE
+// ============================================================================
+
+// PetService manages pets in the store.
+//
+// This service provides full CRUD operations for pet management,
+// including search, filtering, and real-time updates via streaming.
+//
+// ## Quick Start
+//
+// 1. List available pets: `GET /v1/pets?status=AVAILABLE`
+// 2. Get pet details: `GET /v1/pets/{pet_id}`
+// 3. Add a new pet: `POST /v1/pets`
+//
+// ## Permissions
+//
+// | Operation | Required Role |
+// |-----------|---------------|
+// | List/Get  | `user`        |
+// | Create    | `admin`       |
+// | Update    | `admin`       |
+// | Delete    | `admin`       |
+service PetService {
+  // GetPet retrieves a pet by its unique identifier.
+  //
+  // Returns `NOT_FOUND` if the pet does not exist.
+  //
+  // ## Example
+  //
+  // ```bash
+  // curl -X GET "https://api.petstore.com/v1/pets/550e8400-e29b-41d4-a716-446655440000"
+  // ```
+  rpc GetPet(GetPetRequest) returns (GetPetResponse) {
+    option (google.api.http) = {
+      get: "/v1/pets/{pet_id}"
+    };
+  }
+
+  // ListPets returns a paginated list of pets with optional filtering.
+  //
+  // Results can be filtered by:
+  // - `status` — pet availability status
+  // - `category` — pet category (dog, cat, etc.)
+  // - `tags` — associated tags
+  //
+  // ## Pagination
+  //
+  // Use `page_token` from the response to fetch the next page.
+  // The `page_size` parameter controls how many results are returned (max 100).
+  rpc ListPets(ListPetsRequest) returns (ListPetsResponse) {
+    option (google.api.http) = {
+      get: "/v1/pets"
+    };
+  }
+
+  // SearchPets performs a full-text search across pet names and descriptions.
+  //
+  // Supports advanced query syntax:
+  // - `"golden retriever"` — exact phrase match
+  // - `dog OR cat` — boolean OR
+  // - `name:max` — field-specific search
+  rpc SearchPets(SearchPetsRequest) returns (SearchPetsResponse) {
+    option (google.api.http) = {
+      get: "/v1/pets:search"
+    };
+  }
+
+  // CreatePet adds a new pet to the store.
+  //
+  // The pet will be assigned a unique ID and initial status of `PENDING`.
+  //
+  // ## Request Body
+  //
+  // ```json
+  // {
+  //   "pet": {
+  //     "name": "Max",
+  //     "category": "CATEGORY_DOG",
+  //     "tags": ["friendly", "trained"]
+  //   }
+  // }
+  // ```
+  //
+  // ## Errors
+  //
+  // - `INVALID_ARGUMENT` — validation failed
+  // - `ALREADY_EXISTS` — pet with same name in category exists
+  rpc CreatePet(CreatePetRequest) returns (CreatePetResponse) {
+    option (google.api.http) = {
+      post: "/v1/pets"
+      body: "pet"
+    };
+  }
+
+  // UpdatePet modifies an existing pet.
+  //
+  // Supports both full replacement (PUT) and partial updates (PATCH).
+  // Use `update_mask` to specify which fields to update.
+  //
+  // ## Partial Update Example
+  //
+  // To update only the status:
+  // ```json
+  // {
+  //   "pet": { "status": "SOLD" },
+  //   "update_mask": "status"
+  // }
+  // ```
+  rpc UpdatePet(UpdatePetRequest) returns (UpdatePetResponse) {
+    option (google.api.http) = {
+      patch: "/v1/pets/{pet_id}"
+      body: "*"
+      additional_bindings {
+        put: "/v1/pets/{pet_id}"
+        body: "*"
+      }
+    };
+  }
+
+  // DeletePet removes a pet from the store.
+  //
+  // This is a **soft delete** — the pet is marked as deleted but can be
+  // restored within 30 days by contacting support.
+  //
+  // Returns `NOT_FOUND` if the pet does not exist.
+  rpc DeletePet(DeletePetRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/v1/pets/{pet_id}"
+    };
+  }
+
+  // UploadPetImage uploads an image for a pet.
+  //
+  // Supported formats: JPEG, PNG, WebP (max 10MB).
+  //
+  // ## cURL Example
+  //
+  // ```bash
+  // curl -X POST "https://api.petstore.com/v1/pets/{pet_id}/images" \
+  //   -H "Content-Type: multipart/form-data" \
+  //   -F "file=@photo.jpg"
+  // ```
+  rpc UploadPetImage(UploadPetImageRequest) returns (UploadPetImageResponse) {
+    option (google.api.http) = {
+      post: "/v1/pets/{pet_id}/images"
+      body: "*"
+    };
+  }
+
+  // WatchPets streams real-time pet updates.
+  //
+  // Use this to receive notifications when pets are:
+  // - Added to the store
+  // - Updated (status change, price change, etc.)
+  // - Removed from the store
+  //
+  // The stream will remain open until the client disconnects.
+  //
+  // ## WebSocket
+  //
+  // For HTTP clients, connect via WebSocket:
+  // ```
+  // wss://api.petstore.com/v1/pets:watch
+  // ```
+  rpc WatchPets(WatchPetsRequest) returns (stream PetEvent) {
+    option (google.api.http) = {
+      get: "/v1/pets:watch"
+    };
+  }
+
+  // BatchCreatePets creates multiple pets in a single request.
+  //
+  // This is more efficient than multiple CreatePet calls.
+  // Maximum 100 pets per batch.
+  //
+  // **Note:** This is an all-or-nothing operation. If any pet fails
+  // validation, the entire batch is rejected.
+  rpc BatchCreatePets(stream CreatePetRequest) returns (BatchCreatePetsResponse);
+
+  // SyncPets performs bidirectional synchronization of pet data.
+  //
+  // Used for offline-first clients to sync local changes with the server.
+  // The client sends local changes, server responds with conflicts and
+  // server-side changes.
+  rpc SyncPets(stream PetSyncRequest) returns (stream PetSyncResponse);
+
+  // GetPetStatistics retrieves aggregated statistics about pets.
+  //
+  // **Deprecated:** Use `AnalyticsService.GetPetMetrics` instead.
+  // This method will be removed in API version 2.0.
+  rpc GetPetStatistics(GetPetStatisticsRequest) returns (GetPetStatisticsResponse) {
+    option deprecated = true;
+    option (google.api.http) = {
+      get: "/v1/pets:statistics"
+    };
+  }
+}
+
+// ============================================================================
+// STORE SERVICE
+// ============================================================================
+
+// StoreService handles store inventory and orders.
+//
+// ## Order Lifecycle
+//
+// ```
+// PLACED → APPROVED → SHIPPED → DELIVERED
+//              ↓
+//          CANCELLED
+// ```
+//
+// Orders can only be cancelled before shipping.
+service StoreService {
+  // GetInventory returns current inventory levels grouped by status.
+  //
+  // No authentication required for this endpoint.
+  rpc GetInventory(GetInventoryRequest) returns (GetInventoryResponse) {
+    option (google.api.http) = {
+      get: "/v1/store/inventory"
+    };
+  }
+
+  // PlaceOrder creates a new order for a pet.
+  //
+  // ## Order Constraints
+  //
+  // - Pet must have status `AVAILABLE`
+  // - Quantity must be at least 1
+  // - Ship date must be in the future
+  rpc PlaceOrder(PlaceOrderRequest) returns (PlaceOrderResponse) {
+    option (google.api.http) = {
+      post: "/v1/store/orders"
+      body: "order"
+    };
+  }
+
+  // GetOrder retrieves an order by ID.
+  //
+  // Users can only access their own orders unless they have `admin` role.
+  rpc GetOrder(GetOrderRequest) returns (GetOrderResponse) {
+    option (google.api.http) = {
+      get: "/v1/store/orders/{order_id}"
+    };
+  }
+
+  // CancelOrder cancels a pending order.
+  //
+  // Returns `FAILED_PRECONDITION` if the order has already been shipped.
+  rpc CancelOrder(CancelOrderRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/store/orders/{order_id}:cancel"
+    };
+  }
+
+  // ListOrders returns the authenticated user's orders.
+  rpc ListOrders(ListOrdersRequest) returns (ListOrdersResponse) {
+    option (google.api.http) = {
+      get: "/v1/store/orders"
+    };
+  }
+}
+
+// ============================================================================
+// USER SERVICE (Pure gRPC — no HTTP annotations)
+// ============================================================================
+
+// UserService manages user accounts and authentication.
+//
+// This service is **gRPC-only** and does not expose HTTP/REST endpoints.
+// Use the gRPC client libraries to interact with this service.
+//
+// ## gRPCurl Example
+//
+// ```bash
+// grpcurl -d '{"username": "john", "password": "secret"}' \
+//   api.petstore.com:443 petstore.v1.UserService/Login
+// ```
+service UserService {
+  // CreateUser registers a new user account.
+  //
+  // ## Password Requirements
+  //
+  // - Minimum 8 characters
+  // - At least one uppercase letter
+  // - At least one lowercase letter
+  // - At least one digit
+  // - At least one special character
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+
+  // GetUser retrieves user information by username.
+  rpc GetUser(GetUserRequest) returns (GetUserResponse);
+
+  // UpdateUser modifies user account details.
+  //
+  // Users can only update their own account unless they have `admin` role.
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse);
+
+  // DeleteUser removes a user account.
+  //
+  // **Warning:** This action is irreversible. All associated data
+  // (orders, favorites, etc.) will be permanently deleted.
+  rpc DeleteUser(DeleteUserRequest) returns (google.protobuf.Empty);
+
+  // Login authenticates a user and returns access tokens.
+  //
+  // ## Token Lifetime
+  //
+  // - Access token: 15 minutes
+  // - Refresh token: 7 days
+  //
+  // Use the refresh token to obtain new access tokens without re-authenticating.
+  rpc Login(LoginRequest) returns (LoginResponse);
+
+  // Logout invalidates the current session.
+  rpc Logout(LogoutRequest) returns (google.protobuf.Empty);
+
+  // RefreshToken exchanges a refresh token for new access tokens.
+  rpc RefreshToken(RefreshTokenRequest) returns (RefreshTokenResponse);
+
+  // ListUserFavorites returns the user's favorite pets.
+  rpc ListUserFavorites(ListUserFavoritesRequest) returns (ListUserFavoritesResponse);
+
+  // AddFavorite adds a pet to the user's favorites.
+  rpc AddFavorite(AddFavoriteRequest) returns (google.protobuf.Empty);
+
+  // RemoveFavorite removes a pet from the user's favorites.
+  rpc RemoveFavorite(RemoveFavoriteRequest) returns (google.protobuf.Empty);
+}
+
+// ============================================================================
+// PET MESSAGES
+// ============================================================================
+
+// Pet represents a pet available in the store.
+//
+// ## Example
+//
+// ```json
+// {
+//   "id": "550e8400-e29b-41d4-a716-446655440000",
+//   "name": "Max",
+//   "category": "CATEGORY_DOG",
+//   "status": "STATUS_AVAILABLE",
+//   "price": {
+//     "amount": "299.99",
+//     "currency": "USD"
+//   },
+//   "tags": ["friendly", "trained", "vaccinated"]
+// }
+// ```
+message Pet {
+  // Unique identifier for the pet (UUID v4).
+  string id = 1 [
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    (validate.rules).string.uuid = true
+  ];
+
+  // Display name of the pet.
+  //
+  // Must be unique within the category.
+  string name = 2 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string = {
+      min_len: 1
+      max_len: 100
+      pattern: "^[a-zA-Z][a-zA-Z0-9 ._-]*$"
+    }
+  ];
+
+  // Category classifying the type of pet.
+  Category category = 3 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).enum = {defined_only: true, not_in: [0]}
+  ];
+
+  // Current availability status.
+  Status status = 4 [
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    (validate.rules).enum.defined_only = true
+  ];
+
+  // Searchable tags for filtering.
+  //
+  // Examples: `"friendly"`, `"vaccinated"`, `"trained"`
+  repeated string tags = 5 [(validate.rules).repeated = {
+    max_items: 20
+    unique: true
+    items: {
+      string: {
+        min_len: 1
+        max_len: 50
+        pattern: "^[a-z][a-z0-9-]*$"
+      }
+    }
+  }];
+
+  // URLs of pet images.
+  repeated string image_urls = 6 [(validate.rules).repeated = {
+    max_items: 10
+    items: {
+      string: {uri: true}
+    }
+  }];
+
+  // Sale price.
+  Money price = 7 [(google.api.field_behavior) = REQUIRED];
+
+  // Detailed description supporting **Markdown** formatting.
+  string description = 8 [(validate.rules).string.max_len = 5000];
+
+  // Biological details about the pet.
+  BiologicalInfo bio = 9;
+
+  // Additional custom attributes.
+  //
+  // Use for store-specific metadata that doesn't fit standard fields.
+  map<string, string> attributes = 10 [(validate.rules).map = {
+    max_pairs: 50
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 64
+        pattern: "^[a-z][a-z0-9_]*$"
+      }
+    }
+    values: {
+      string: {max_len: 256}
+    }
+  }];
+
+  // Extended metadata as structured data.
+  //
+  // Allows arbitrary JSON-like structures for advanced use cases.
+  google.protobuf.Struct metadata = 11;
+
+  // When the pet was added to the store.
+  google.protobuf.Timestamp created_at = 12 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // When the pet record was last modified.
+  google.protobuf.Timestamp updated_at = 13 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Store location identifier.
+  //
+  // **Deprecated:** Use `locations` field instead for multi-location support.
+  string store_id = 14 [
+    deprecated = true,
+    (validate.rules).string.uuid = true
+  ];
+
+  // Store locations where this pet is available.
+  repeated string location_ids = 15 [(validate.rules).repeated = {
+    max_items: 10
+    items: {
+      string: {uuid: true}
+    }
+  }];
+
+  // Contact preference for inquiries about this pet.
+  oneof contact_preference {
+    // Email for inquiries.
+    string contact_email = 16 [(validate.rules).string.email = true];
+    // Phone number for inquiries.
+    string contact_phone = 17 [(validate.rules).string.pattern = "^\\+[1-9]\\d{1,14}$"];
+    // Contact form URL.
+    string contact_url = 18 [(validate.rules).string.uri = true];
+  }
+
+  // Average time the pet spends in the store before adoption.
+  google.protobuf.Duration avg_stay_duration = 19;
+
+  // Whether this pet is featured on the homepage.
+  google.protobuf.BoolValue is_featured = 20;
+
+  reserved 50 to 100;
+  reserved "internal_notes", "cost_price", "supplier_id";
+
+  // Category of pet.
+  //
+  // Used for organizing pets in the catalog and search filtering.
+  enum Category {
+    // Unspecified category — invalid for new pets.
+    CATEGORY_UNSPECIFIED = 0;
+    // Dog — Canis lupus familiaris
+    CATEGORY_DOG = 1;
+    // Cat — Felis catus
+    CATEGORY_CAT = 2;
+    // Bird — various species
+    CATEGORY_BIRD = 3;
+    // Fish — aquatic pets
+    CATEGORY_FISH = 4;
+    // Reptile — snakes, lizards, turtles
+    CATEGORY_REPTILE = 5;
+    // Small animal — hamsters, rabbits, guinea pigs
+    CATEGORY_SMALL_ANIMAL = 6;
+    // Exotic — unusual pets requiring special care
+    CATEGORY_EXOTIC = 7;
+
+    reserved 50 to 100;
+    reserved "CATEGORY_INSECT";
+  }
+
+  // Availability status of a pet.
+  enum Status {
+    // Unspecified status.
+    STATUS_UNSPECIFIED = 0;
+    // Available for purchase/adoption.
+    STATUS_AVAILABLE = 1;
+    // Reserved by a customer, pending payment.
+    STATUS_PENDING = 2;
+    // Sold to a customer.
+    STATUS_SOLD = 3;
+    // Not available (medical hold, etc.).
+    STATUS_UNAVAILABLE = 4;
+
+    reserved 10 to 20;
+    reserved "STATUS_RESERVED";
+  }
+
+  // Biological information about the pet.
+  message BiologicalInfo {
+    // Breed or species name.
+    //
+    // Examples: "Golden Retriever", "Persian", "Cockatiel"
+    string breed = 1 [(validate.rules).string.max_len = 100];
+
+    // Age of the pet.
+    Age age = 2;
+
+    // Sex of the pet.
+    Sex sex = 3 [(validate.rules).enum.defined_only = true];
+
+    // Weight in kilograms.
+    double weight_kg = 4 [(validate.rules).double = {gte: 0, lte: 1000}];
+
+    // Color or coloring pattern.
+    string color = 5 [(validate.rules).string.max_len = 100];
+
+    // Whether the pet is spayed/neutered.
+    bool is_neutered = 6;
+
+    // Vaccination records.
+    repeated Vaccination vaccinations = 7 [(validate.rules).repeated.max_items = 50];
+
+    // Health conditions or special needs.
+    repeated string health_notes = 8 [(validate.rules).repeated = {
+      max_items: 20
+      items: {string: {max_len: 500}}
+    }];
+
+    // Age representation.
+    message Age {
+      // Years component.
+      int32 years = 1 [(validate.rules).int32 = {gte: 0, lte: 100}];
+      // Months component (0-11).
+      int32 months = 2 [(validate.rules).int32 = {gte: 0, lt: 12}];
+    }
+
+    // Biological sex.
+    enum Sex {
+      SEX_UNSPECIFIED = 0;
+      SEX_MALE = 1;
+      SEX_FEMALE = 2;
+    }
+
+    // Vaccination record.
+    message Vaccination {
+      // Name of the vaccine.
+      string name = 1 [(validate.rules).string = {min_len: 1, max_len: 100}];
+      // Date administered.
+      google.protobuf.Timestamp date = 2;
+      // Expiration date (if applicable).
+      google.protobuf.Timestamp expires_at = 3;
+      // Veterinarian who administered.
+      string veterinarian = 4 [(validate.rules).string.max_len = 200];
+    }
+  }
+}
+
+// Money represents a monetary value.
+//
+// Following Google's Money type pattern for precision.
+message Money {
+  // Amount in decimal string format.
+  //
+  // Use string to avoid floating-point precision issues.
+  // Examples: "10.00", "299.99", "1000"
+  string amount = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string.pattern = "^\\d+(\\.\\d{1,2})?$"
+  ];
+
+  // ISO 4217 currency code.
+  //
+  // Examples: "USD", "EUR", "GBP"
+  string currency = 2 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string = {
+      len: 3
+      pattern: "^[A-Z]{3}$"
+    }
+  ];
+}
+
+// PetEvent represents a real-time update about a pet.
+message PetEvent {
+  // Type of event.
+  EventType type = 1;
+
+  // The pet that was affected.
+  Pet pet = 2;
+
+  // When the event occurred.
+  google.protobuf.Timestamp timestamp = 3;
+
+  // User who triggered the event (if applicable).
+  string actor_id = 4;
+
+  // Type of pet event.
+  enum EventType {
+    EVENT_TYPE_UNSPECIFIED = 0;
+    // Pet was added to the store.
+    EVENT_TYPE_CREATED = 1;
+    // Pet details were updated.
+    EVENT_TYPE_UPDATED = 2;
+    // Pet was removed from the store.
+    EVENT_TYPE_DELETED = 3;
+    // Pet status changed.
+    EVENT_TYPE_STATUS_CHANGED = 4;
+    // Pet price changed.
+    EVENT_TYPE_PRICE_CHANGED = 5;
+  }
+}
+
+// ============================================================================
+// PET SERVICE REQUEST/RESPONSE MESSAGES
+// ============================================================================
+
+// Request message for GetPet.
+message GetPetRequest {
+  // ID of the pet to retrieve.
+  string pet_id = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string.uuid = true
+  ];
+
+  // Fields to include in the response.
+  //
+  // If not specified, all fields are returned.
+  // Use this to reduce response size for bandwidth optimization.
+  //
+  // Examples: `"name,status,price"`, `"bio.breed,bio.age"`
+  google.protobuf.FieldMask field_mask = 2;
+}
+
+// Response message for GetPet.
+message GetPetResponse {
+  // The requested pet.
+  Pet pet = 1;
+}
+
+// Request message for ListPets.
+message ListPetsRequest {
+  // Maximum number of pets to return.
+  //
+  // Default: 20, Maximum: 100
+  int32 page_size = 1 [(validate.rules).int32 = {gte: 0, lte: 100}];
+
+  // Pagination token from previous response.
+  string page_token = 2 [(validate.rules).string.max_len = 1024];
+
+  // Filter by status.
+  repeated Pet.Status statuses = 3 [(validate.rules).repeated = {
+    max_items: 5
+    items: {enum: {defined_only: true}}
+  }];
+
+  // Filter by category.
+  repeated Pet.Category categories = 4 [(validate.rules).repeated = {
+    max_items: 10
+    items: {enum: {defined_only: true}}
+  }];
+
+  // Filter by tags (AND logic — pet must have all specified tags).
+  repeated string tags = 5 [(validate.rules).repeated.max_items = 10];
+
+  // Minimum price filter.
+  Money min_price = 6;
+
+  // Maximum price filter.
+  Money max_price = 7;
+
+  // Sort order for results.
+  SortOrder sort_order = 8;
+
+  // Filter by store location.
+  string location_id = 9 [(validate.rules).string = {ignore_empty: true, uuid: true}];
+
+  reserved 20 to 30;
+  reserved "include_sold";
+
+  // Sort order options.
+  enum SortOrder {
+    // Default sorting (by relevance/created_at desc).
+    SORT_ORDER_UNSPECIFIED = 0;
+    // Sort by name A-Z.
+    SORT_ORDER_NAME_ASC = 1;
+    // Sort by name Z-A.
+    SORT_ORDER_NAME_DESC = 2;
+    // Sort by price low to high.
+    SORT_ORDER_PRICE_ASC = 3;
+    // Sort by price high to low.
+    SORT_ORDER_PRICE_DESC = 4;
+    // Sort by newest first.
+    SORT_ORDER_CREATED_DESC = 5;
+    // Sort by oldest first.
+    SORT_ORDER_CREATED_ASC = 6;
+  }
+}
+
+// Response message for ListPets.
+message ListPetsResponse {
+  // List of pets matching the criteria.
+  repeated Pet pets = 1;
+
+  // Token for the next page.
+  //
+  // Empty if this is the last page.
+  string next_page_token = 2;
+
+  // Total count of matching pets (across all pages).
+  int32 total_count = 3;
+}
+
+// Request message for SearchPets.
+message SearchPetsRequest {
+  // Search query string.
+  //
+  // Supports full-text search with advanced syntax:
+  // - Exact phrase: `"golden retriever"`
+  // - Boolean: `dog OR cat`
+  // - Field search: `name:max`
+  // - Exclusion: `-sold`
+  string query = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string = {min_len: 1, max_len: 500}
+  ];
+
+  // Maximum results to return.
+  int32 page_size = 2 [(validate.rules).int32 = {gte: 0, lte: 100}];
+
+  // Pagination token.
+  string page_token = 3 [(validate.rules).string.max_len = 1024];
+
+  // Enable fuzzy matching for typo tolerance.
+  bool fuzzy = 4;
+
+  // Highlight matching terms in results.
+  bool highlight = 5;
+}
+
+// Response message for SearchPets.
+message SearchPetsResponse {
+  // Search results with relevance scoring.
+  repeated SearchResult results = 1;
+
+  // Token for next page.
+  string next_page_token = 2;
+
+  // Total matching results.
+  int32 total_count = 3;
+
+  // Search took this long.
+  google.protobuf.Duration took = 4;
+
+  // Single search result.
+  message SearchResult {
+    // The matching pet.
+    Pet pet = 1;
+    // Relevance score (0.0 - 1.0).
+    float score = 2;
+    // Highlighted snippets (if requested).
+    map<string, string> highlights = 3;
+  }
+}
+
+// Request message for CreatePet.
+message CreatePetRequest {
+  // Pet to create.
+  //
+  // The `id`, `status`, `created_at`, and `updated_at` fields are ignored.
+  Pet pet = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).message.required = true
+  ];
+
+  // Idempotency key to prevent duplicate creation.
+  //
+  // If provided, subsequent requests with the same key will return
+  // the existing pet instead of creating a duplicate.
+  string idempotency_key = 2 [(validate.rules).string = {
+    ignore_empty: true
+    uuid: true
+  }];
+}
+
+// Response message for CreatePet.
+message CreatePetResponse {
+  // The created pet with server-generated fields populated.
+  Pet pet = 1;
+}
+
+// Request message for UpdatePet.
+message UpdatePetRequest {
+  // ID of the pet to update.
+  string pet_id = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string.uuid = true
+  ];
+
+  // Updated pet data.
+  Pet pet = 2 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).message.required = true
+  ];
+
+  // Fields to update.
+  //
+  // If not specified, all provided fields are updated.
+  // For partial updates, specify only the fields to change.
+  google.protobuf.FieldMask update_mask = 3;
+}
+
+// Response message for UpdatePet.
+message UpdatePetResponse {
+  // The updated pet.
+  Pet pet = 1;
+}
+
+// Request message for DeletePet.
+message DeletePetRequest {
+  // ID of the pet to delete.
+  string pet_id = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string.uuid = true
+  ];
+
+  // Force deletion even if pet has pending orders.
+  //
+  // Default: false — deletion fails if there are pending orders.
+  bool force = 2;
+}
+
+// Request message for UploadPetImage.
+message UploadPetImageRequest {
+  // ID of the pet.
+  string pet_id = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string.uuid = true
+  ];
+
+  // Image data as bytes.
+  bytes image_data = 2 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).bytes = {
+      min_len: 1
+      max_len: 10485760  // 10MB
+    }
+  ];
+
+  // MIME type of the image.
+  //
+  // Supported: `image/jpeg`, `image/png`, `image/webp`
+  string content_type = 3 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string = {in: ["image/jpeg", "image/png", "image/webp"]}
+  ];
+
+  // Alt text for accessibility.
+  string alt_text = 4 [(validate.rules).string.max_len = 500];
+
+  // Set as primary image.
+  bool set_as_primary = 5;
+}
+
+// Response message for UploadPetImage.
+message UploadPetImageResponse {
+  // URL of the uploaded image.
+  string image_url = 1;
+
+  // Generated thumbnail URL.
+  string thumbnail_url = 2;
+}
+
+// Request message for WatchPets.
+message WatchPetsRequest {
+  // Filter events by pet category.
+  repeated Pet.Category categories = 1;
+
+  // Filter events by type.
+  repeated PetEvent.EventType event_types = 2;
+
+  // Only receive events for specific pets.
+  repeated string pet_ids = 3 [(validate.rules).repeated = {
+    max_items: 100
+    items: {string: {uuid: true}}
+  }];
+
+  // Resume from a specific point in the stream.
+  //
+  // Use the `timestamp` from the last received event to resume.
+  google.protobuf.Timestamp resume_from = 4;
+}
+
+// Request message for BatchCreatePets (streamed).
+// Uses CreatePetRequest for each item in the stream.
+
+// Response message for BatchCreatePets.
+message BatchCreatePetsResponse {
+  // Created pets.
+  repeated Pet pets = 1;
+
+  // Number of pets successfully created.
+  int32 success_count = 2;
+
+  // Errors for pets that failed (keyed by stream index).
+  map<int32, string> errors = 3;
+}
+
+// Request message for bidirectional pet sync.
+message PetSyncRequest {
+  // Type of sync operation.
+  oneof operation {
+    // Send local changes to server.
+    PetChange local_change = 1;
+    // Acknowledge receipt of server change.
+    SyncAck ack = 2;
+  }
+
+  // Local change to sync.
+  message PetChange {
+    // Local ID (client-generated).
+    string local_id = 1;
+    // The pet data.
+    Pet pet = 2;
+    // Type of change.
+    ChangeType type = 3;
+    // Client timestamp of the change.
+    google.protobuf.Timestamp client_timestamp = 4;
+  }
+
+  // Acknowledgment of received server change.
+  message SyncAck {
+    // Server change ID being acknowledged.
+    string change_id = 1;
+  }
+
+  // Type of sync change.
+  enum ChangeType {
+    CHANGE_TYPE_UNSPECIFIED = 0;
+    CHANGE_TYPE_CREATE = 1;
+    CHANGE_TYPE_UPDATE = 2;
+    CHANGE_TYPE_DELETE = 3;
+  }
+}
+
+// Response message for bidirectional pet sync.
+message PetSyncResponse {
+  // Type of sync response.
+  oneof response {
+    // Confirmation of client change.
+    ChangeConfirmation confirmation = 1;
+    // Server-side change to apply locally.
+    ServerChange server_change = 2;
+    // Conflict requiring resolution.
+    SyncConflict conflict = 3;
+  }
+
+  // Confirmation that a client change was applied.
+  message ChangeConfirmation {
+    // Local ID from the request.
+    string local_id = 1;
+    // Server-assigned ID (for creates).
+    string server_id = 2;
+    // Server timestamp of the change.
+    google.protobuf.Timestamp server_timestamp = 3;
+  }
+
+  // Server change to apply locally.
+  message ServerChange {
+    // Unique ID for this change (for ack).
+    string change_id = 1;
+    // The pet data.
+    Pet pet = 2;
+    // Type of change.
+    PetSyncRequest.ChangeType type = 3;
+    // Server timestamp.
+    google.protobuf.Timestamp timestamp = 4;
+  }
+
+  // Conflict between client and server changes.
+  message SyncConflict {
+    // Local ID of the conflicting change.
+    string local_id = 1;
+    // Client's version.
+    Pet client_version = 2;
+    // Server's version.
+    Pet server_version = 3;
+    // Suggested resolution.
+    ResolutionStrategy suggested_resolution = 4;
+
+    // Conflict resolution strategy.
+    enum ResolutionStrategy {
+      RESOLUTION_STRATEGY_UNSPECIFIED = 0;
+      // Accept client version.
+      RESOLUTION_STRATEGY_CLIENT_WINS = 1;
+      // Accept server version.
+      RESOLUTION_STRATEGY_SERVER_WINS = 2;
+      // Merge non-conflicting fields.
+      RESOLUTION_STRATEGY_MERGE = 3;
+    }
+  }
+}
+
+// Request message for GetPetStatistics (deprecated).
+message GetPetStatisticsRequest {
+  // Time range for statistics.
+  google.protobuf.Timestamp start_time = 1;
+  google.protobuf.Timestamp end_time = 2;
+}
+
+// Response message for GetPetStatistics (deprecated).
+message GetPetStatisticsResponse {
+  option deprecated = true;
+
+  // Total number of pets.
+  int32 total_pets = 1;
+  // Pets by category.
+  map<string, int32> by_category = 2;
+  // Pets by status.
+  map<string, int32> by_status = 3;
+  // Average price.
+  Money average_price = 4;
+}
+
+// ============================================================================
+// STORE SERVICE MESSAGES
+// ============================================================================
+
+// Order represents a customer order.
+message Order {
+  // Unique order identifier.
+  string id = 1 [
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    (validate.rules).string.uuid = true
+  ];
+
+  // ID of the pet being ordered.
+  string pet_id = 2 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string.uuid = true
+  ];
+
+  // Quantity ordered.
+  int32 quantity = 3 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).int32 = {gte: 1, lte: 10}
+  ];
+
+  // Requested ship date.
+  google.protobuf.Timestamp ship_date = 4 [(validate.rules).timestamp.gt_now = true];
+
+  // Current order status.
+  Status status = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // When the order was placed.
+  google.protobuf.Timestamp created_at = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Total order amount.
+  Money total = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Shipping address.
+  Address shipping_address = 8 [(google.api.field_behavior) = REQUIRED];
+
+  // Order completion (successfully delivered or cancelled).
+  bool complete = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Order status enumeration.
+  enum Status {
+    STATUS_UNSPECIFIED = 0;
+    // Order placed, awaiting approval.
+    STATUS_PLACED = 1;
+    // Order approved, preparing for shipment.
+    STATUS_APPROVED = 2;
+    // Order shipped.
+    STATUS_SHIPPED = 3;
+    // Order delivered.
+    STATUS_DELIVERED = 4;
+    // Order cancelled.
+    STATUS_CANCELLED = 5;
+  }
+}
+
+// Address represents a postal address.
+message Address {
+  // Street address line 1.
+  string line1 = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string = {min_len: 1, max_len: 200}
+  ];
+
+  // Street address line 2 (apartment, suite, etc.).
+  string line2 = 2 [(validate.rules).string.max_len = 200];
+
+  // City name.
+  string city = 3 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string = {min_len: 1, max_len: 100}
+  ];
+
+  // State or province.
+  string state = 4 [(validate.rules).string.max_len = 100];
+
+  // Postal/ZIP code.
+  string postal_code = 5 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string = {min_len: 1, max_len: 20}
+  ];
+
+  // ISO 3166-1 alpha-2 country code.
+  string country = 6 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string = {len: 2, pattern: "^[A-Z]{2}$"}
+  ];
+}
+
+// Request message for GetInventory.
+message GetInventoryRequest {
+  // Filter by store location.
+  string location_id = 1 [(validate.rules).string = {ignore_empty: true, uuid: true}];
+}
+
+// Response message for GetInventory.
+message GetInventoryResponse {
+  // Inventory counts by status.
+  //
+  // Keys are status names (e.g., "available", "pending", "sold").
+  map<string, int32> inventory = 1;
+
+  // Last updated timestamp.
+  google.protobuf.Timestamp updated_at = 2;
+}
+
+// Request message for PlaceOrder.
+message PlaceOrderRequest {
+  // Order to place.
+  Order order = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).message.required = true
+  ];
+}
+
+// Response message for PlaceOrder.
+message PlaceOrderResponse {
+  // The placed order with server-generated fields.
+  Order order = 1;
+
+  // Estimated delivery date.
+  google.protobuf.Timestamp estimated_delivery = 2;
+}
+
+// Request message for GetOrder.
+message GetOrderRequest {
+  // ID of the order to retrieve.
+  string order_id = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string.uuid = true
+  ];
+}
+
+// Response message for GetOrder.
+message GetOrderResponse {
+  // The requested order.
+  Order order = 1;
+
+  // Related pet information.
+  Pet pet = 2;
+}
+
+// Request message for CancelOrder.
+message CancelOrderRequest {
+  // ID of the order to cancel.
+  string order_id = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string.uuid = true
+  ];
+
+  // Reason for cancellation.
+  string reason = 2 [(validate.rules).string.max_len = 500];
+}
+
+// Request message for ListOrders.
+message ListOrdersRequest {
+  // Maximum orders to return.
+  int32 page_size = 1 [(validate.rules).int32 = {gte: 0, lte: 100}];
+
+  // Pagination token.
+  string page_token = 2 [(validate.rules).string.max_len = 1024];
+
+  // Filter by status.
+  repeated Order.Status statuses = 3;
+}
+
+// Response message for ListOrders.
+message ListOrdersResponse {
+  // List of orders.
+  repeated Order orders = 1;
+
+  // Token for next page.
+  string next_page_token = 2;
+
+  // Total order count.
+  int32 total_count = 3;
+}
+
+// ============================================================================
+// USER SERVICE MESSAGES
+// ============================================================================
+
+// User represents a registered user.
+message User {
+  // Unique user identifier.
+  string id = 1 [
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    (validate.rules).string.uuid = true
+  ];
+
+  // Unique username.
+  string username = 2 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string = {
+      min_len: 3
+      max_len: 50
+      pattern: "^[a-z][a-z0-9_-]*$"
+    }
+  ];
+
+  // Email address.
+  string email = 3 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string.email = true
+  ];
+
+  // First name.
+  string first_name = 4 [(validate.rules).string.max_len = 100];
+
+  // Last name.
+  string last_name = 5 [(validate.rules).string.max_len = 100];
+
+  // Phone number (E.164 format).
+  string phone = 6 [(validate.rules).string = {
+    ignore_empty: true
+    pattern: "^\\+[1-9]\\d{1,14}$"
+  }];
+
+  // Account status.
+  Status status = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // When the user registered.
+  google.protobuf.Timestamp created_at = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // User preferences.
+  Preferences preferences = 9;
+
+  // User account status.
+  enum Status {
+    STATUS_UNSPECIFIED = 0;
+    // Account is active.
+    STATUS_ACTIVE = 1;
+    // Account is suspended.
+    STATUS_SUSPENDED = 2;
+    // Account is deactivated.
+    STATUS_DEACTIVATED = 3;
+  }
+
+  // User preferences.
+  message Preferences {
+    // Preferred language (ISO 639-1).
+    string language = 1 [(validate.rules).string = {
+      ignore_empty: true
+      len: 2
+      pattern: "^[a-z]{2}$"
+    }];
+
+    // Preferred currency (ISO 4217).
+    string currency = 2 [(validate.rules).string = {
+      ignore_empty: true
+      len: 3
+      pattern: "^[A-Z]{3}$"
+    }];
+
+    // Email notification settings.
+    NotificationSettings notifications = 3;
+
+    // Notification settings.
+    message NotificationSettings {
+      // Receive order updates.
+      bool order_updates = 1;
+      // Receive promotional emails.
+      bool promotions = 2;
+      // Receive newsletter.
+      bool newsletter = 3;
+    }
+  }
+}
+
+// Request message for CreateUser.
+message CreateUserRequest {
+  // User data.
+  User user = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).message.required = true
+  ];
+
+  // Password for the new account.
+  //
+  // Requirements:
+  // - Minimum 8 characters
+  // - At least one uppercase letter
+  // - At least one lowercase letter
+  // - At least one digit
+  // - At least one special character (!@#$%^&*)
+  string password = 2 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string = {
+      min_len: 8
+      max_len: 128
+      pattern: "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*]).+$"
+    }
+  ];
+}
+
+// Response message for CreateUser.
+message CreateUserResponse {
+  // The created user.
+  User user = 1;
+}
+
+// Request message for GetUser.
+message GetUserRequest {
+  // Username to look up.
+  string username = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string = {min_len: 3, max_len: 50}
+  ];
+}
+
+// Response message for GetUser.
+message GetUserResponse {
+  // The requested user.
+  User user = 1;
+}
+
+// Request message for UpdateUser.
+message UpdateUserRequest {
+  // Username of the user to update.
+  string username = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string = {min_len: 3, max_len: 50}
+  ];
+
+  // Updated user data.
+  User user = 2 [(validate.rules).message.required = true];
+
+  // Fields to update.
+  google.protobuf.FieldMask update_mask = 3;
+}
+
+// Response message for UpdateUser.
+message UpdateUserResponse {
+  // The updated user.
+  User user = 1;
+}
+
+// Request message for DeleteUser.
+message DeleteUserRequest {
+  // Username of the user to delete.
+  string username = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string = {min_len: 3, max_len: 50}
+  ];
+
+  // Confirmation phrase to prevent accidental deletion.
+  //
+  // Must be exactly: "DELETE MY ACCOUNT"
+  string confirmation = 2 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string.const = "DELETE MY ACCOUNT"
+  ];
+}
+
+// Request message for Login.
+message LoginRequest {
+  // Username or email.
+  string username = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string = {min_len: 3, max_len: 255}
+  ];
+
+  // Account password.
+  string password = 2 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string = {min_len: 8, max_len: 128}
+  ];
+
+  // Request a long-lived session (remember me).
+  bool remember_me = 3;
+}
+
+// Response message for Login.
+message LoginResponse {
+  // JWT access token.
+  //
+  // Include in requests as: `Authorization: Bearer <access_token>`
+  string access_token = 1;
+
+  // Refresh token for obtaining new access tokens.
+  string refresh_token = 2;
+
+  // When the access token expires.
+  google.protobuf.Timestamp expires_at = 3;
+
+  // Token type (always "Bearer").
+  string token_type = 4;
+
+  // Authenticated user information.
+  User user = 5;
+}
+
+// Request message for Logout.
+message LogoutRequest {
+  // Refresh token to invalidate.
+  string refresh_token = 1 [(validate.rules).string.min_len = 1];
+}
+
+// Request message for RefreshToken.
+message RefreshTokenRequest {
+  // Refresh token to exchange.
+  string refresh_token = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string.min_len = 1
+  ];
+}
+
+// Response message for RefreshToken.
+message RefreshTokenResponse {
+  // New access token.
+  string access_token = 1;
+
+  // New refresh token (refresh tokens are rotated).
+  string refresh_token = 2;
+
+  // When the new access token expires.
+  google.protobuf.Timestamp expires_at = 3;
+}
+
+// Request message for ListUserFavorites.
+message ListUserFavoritesRequest {
+  // Maximum favorites to return.
+  int32 page_size = 1 [(validate.rules).int32 = {gte: 0, lte: 100}];
+
+  // Pagination token.
+  string page_token = 2 [(validate.rules).string.max_len = 1024];
+}
+
+// Response message for ListUserFavorites.
+message ListUserFavoritesResponse {
+  // List of favorite pets.
+  repeated Pet pets = 1;
+
+  // Token for next page.
+  string next_page_token = 2;
+
+  // Total favorites count.
+  int32 total_count = 3;
+}
+
+// Request message for AddFavorite.
+message AddFavoriteRequest {
+  // ID of the pet to favorite.
+  string pet_id = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string.uuid = true
+  ];
+}
+
+// Request message for RemoveFavorite.
+message RemoveFavoriteRequest {
+  // ID of the pet to unfavorite.
+  string pet_id = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string.uuid = true
+  ];
+}

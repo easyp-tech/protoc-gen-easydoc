@@ -1,0 +1,140 @@
+{{define "message"}}
+<section class="card{{if .Deprecated}} deprecated{{end}}" id="{{anchor .FullName}}">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="material-symbols-rounded" style="color: var(--color-secondary)">data_object</span>
+            <h2>{{.Name}}</h2>
+            {{if .Deprecated}}<span class="badge badge-deprecated">deprecated</span>{{end}}
+        </div>
+        <span class="card-subtitle">{{.FullName}}</span>
+    </div>
+    <div class="card-body">
+        {{if .Description}}<div class="description">{{markdown .Description}}</div>{{end}}
+
+        {{if or .Fields .Oneofs}}
+        {{if .Fields}}
+        <table class="schema-table">
+            <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+            {{range .Fields}}
+            {{template "field" .}}
+            {{end}}
+            </tbody>
+        </table>
+        {{end}}
+
+        {{range .Oneofs}}
+        {{template "oneofGroup" .}}
+        {{end}}
+        {{end}}
+
+        {{if .Reserved}}
+        {{template "reserved" .Reserved}}
+        {{end}}
+
+        <div class="message-example">
+            <div class="message-example-title">Example</div>
+            {{template "exampleBlock" dict "Title" "JSON" "ID" (printf "msg-%s" (anchor .FullName)) "Message" .}}
+        </div>
+    </div>
+</section>
+
+{{range .Nested}}
+{{template "message" .}}
+{{end}}
+
+{{range .Enums}}
+{{template "enum" .}}
+{{end}}
+{{end}}
+
+{{define "field"}}
+<tr class="{{if .Deprecated}}deprecated{{end}}">
+    <td>
+        <div class="field-name">{{.Name}}</div>
+        <div class="field-number">id: {{.Number}}</div>
+        {{if and .JSONName (ne .JSONName .Name)}}<div class="field-number">json: {{.JSONName}}</div>{{end}}
+    </td>
+    <td>
+        <div class="field-type">{{fieldTypeHTML .}}</div>
+        <div class="field-meta">
+            {{if and .Validation .Validation.Required}}<span class="meta-tag required">required</span>{{end}}
+            {{if eq .Label "repeated"}}
+            <span class="meta-tag repeated">repeated</span>
+            {{else if .MapKey}}
+            <span class="meta-tag map">map</span>
+            {{else}}
+            <span class="meta-tag optional">optional</span>
+            {{end}}
+            {{if .Deprecated}}<span class="meta-tag deprecated">deprecated</span>{{end}}
+        </div>
+    </td>
+    <td>
+        <div>{{if .Description}}{{markdown .Description}}{{end}}</div>
+        {{if and .Validation .Validation.Constraints}}
+        <div class="validation-tags">
+            {{range .Validation.Constraints}}
+            <span class="validation-tag">{{.}}</span>
+            {{end}}
+        </div>
+        {{end}}
+    </td>
+</tr>
+{{end}}
+
+{{define "oneofGroup"}}
+<div class="oneof-group">
+    <div class="oneof-header">
+        <span class="oneof-indicator"></span>
+        <span class="oneof-label">oneof</span>
+        <span class="oneof-name">{{.Name}}</span>
+        <span class="oneof-hint">— select one</span>
+    </div>
+    <div class="oneof-fields">
+        <table class="schema-table">
+            <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+            <tbody>
+            {{range .Fields}}
+            {{template "oneofField" .}}
+            {{end}}
+            </tbody>
+        </table>
+    </div>
+</div>
+{{end}}
+
+{{define "oneofField"}}
+<tr class="oneof-field-row {{if .Deprecated}}deprecated{{end}}">
+    <td>
+        <div class="field-name">{{.Name}}</div>
+        <div class="field-number">id: {{.Number}}</div>
+    </td>
+    <td>
+        <div class="field-type">{{fieldTypeHTML .}}</div>
+        {{if .Deprecated}}<div class="field-meta"><span class="meta-tag deprecated">deprecated</span></div>{{end}}
+    </td>
+    <td>
+        <div>{{if .Description}}{{markdown .Description}}{{end}}</div>
+        {{if and .Validation .Validation.Constraints}}
+        <div class="validation-tags">
+            {{range .Validation.Constraints}}
+            <span class="validation-tag">{{.}}</span>
+            {{end}}
+        </div>
+        {{end}}
+    </td>
+</tr>
+{{end}}
+
+{{define "reserved"}}
+{{$parts := reservedParts .}}
+{{if $parts}}
+<div class="reserved-section">
+    <span class="material-symbols-rounded">lock</span>
+    <div>
+        <span class="reserved-label">Reserved:</span>
+        <span class="reserved-values">{{$parts}}</span>
+    </div>
+</div>
+{{end}}
+{{end}}
