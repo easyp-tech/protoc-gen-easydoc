@@ -1,5 +1,4 @@
 # Binaries
-protoc-gen-apidoc
 *.exe
 *.exe~
 *.dll
