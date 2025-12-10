@@ -7,7 +7,7 @@ generate:
     - directory: "examples"
     - directory: "doc"
   plugins:
-    - name: easydoc
+    - path: ./protoc-gen-easydoc
       out: .
       opts:
-        formats: "json|jopa|md"
+        formats: "html|json|md"
