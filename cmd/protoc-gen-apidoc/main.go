@@ -14,9 +14,7 @@ func main() {
 	var flags flag.FlagSet
 
 	// Separate boolean flags for each format
-	jsonFlag := flags.Bool("json", false, "Generate JSON output")
-	htmlFlag := flags.Bool("html", false, "Generate HTML output")
-	mdFlag := flags.Bool("md", false, "Generate Markdown output")
+	formatsFlag := flags.String("formats", "html", "formats of outputs")
 
 	protogen.Options{
 		ParamFunc: flags.Set,
@@ -24,16 +22,7 @@ func main() {
 		gp.SupportedFeatures = uint64(pluginpb.CodeGeneratorResponse_FEATURE_PROTO3_OPTIONAL)
 
 		// Collect enabled formats
-		var outputFormats []string
-		if *jsonFlag {
-			outputFormats = append(outputFormats, "json")
-		}
-		if *htmlFlag {
-			outputFormats = append(outputFormats, "html")
-		}
-		if *mdFlag {
-			outputFormats = append(outputFormats, "md")
-		}
+		 outputFormats := strings.Split(*formatsFlag, "|")
 
 		// Default to json if no formats specified
 		if len(outputFormats) == 0 {

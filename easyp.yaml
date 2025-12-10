@@ -2,18 +2,12 @@ deps:
   - "github.com/googleapis/googleapis"
   - "github.com/bufbuild/protoc-gen-validate"
 
-roots:
-  - "."
-
 generate:
   inputs:
-    - directory: "test"
     - directory: "examples"
     - directory: "doc"
   plugins:
     - name: apidoc
       out: .
       opts:
-        json: true
-        html: true
-        md: true
+        formats: "json|jopa|md"

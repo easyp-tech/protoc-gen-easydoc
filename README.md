@@ -39,22 +39,21 @@ go build -o protoc-gen-apidoc ./cmd/protoc-gen-apidoc
 
 ### Basic Usage
 
-Generate HTML documentation:
+Generate HTML documentation (default):
 
 ```bash
 protoc \
   --apidoc_out=./docs \
-  --apidoc_opt=html=true \
   -I . \
   your_service.proto
 ```
 
-Generate all formats (HTML, JSON, Markdown):
+Generate specific formats:
 
 ```bash
 protoc \
   --apidoc_out=./docs \
-  --apidoc_opt=html=true,json=true,md=true \
+  --apidoc_opt=formats=html|json|md \
   -I . \
   your_service.proto
 ```
@@ -68,7 +67,8 @@ generate:
   plugins:
     - name: apidoc
       out: docs
-      opt: html=true,json=true,md=true
+      opts:
+        formats: "html|json|md"
 ```
 
 Then run:
@@ -367,7 +367,7 @@ The `examples/` directory contains comprehensive examples:
 cd examples
 protoc \
   --apidoc_out=. \
-  --apidoc_opt=html=true,json=true,md=true \
+  --apidoc_opt=formats=html|json|md \
   -I . \
   -I /path/to/googleapis \
   -I /path/to/protoc-gen-validate \
@@ -380,16 +380,16 @@ protoc \
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `json` | `true` | Generate JSON output |
-| `html` | `false` | Generate HTML output |
-| `md` | `false` | Generate Markdown output |
+| `formats` | `html` | Output formats separated by `\|` (pipe) |
+
+Available formats: `html`, `json`, `md`
 
 ### Example
 
 ```bash
 protoc \
   --apidoc_out=./docs \
-  --apidoc_opt=html=true,json=true,md=true \
+  --apidoc_opt=formats=html|json|md \
   -I . \
   api/*.proto
 ```
