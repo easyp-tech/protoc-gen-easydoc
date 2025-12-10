@@ -1,4 +1,4 @@
-# protoc-gen-apidoc
+# protoc-gen-easydoc
 
 [![Go](https://img.shields.io/badge/Go-1.25+-00ADD8?style=flat&logo=go)](https://go.dev/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
@@ -24,15 +24,15 @@ A powerful documentation generator plugin for the Google Protocol Buffers compil
 ### Using Go
 
 ```bash
-go install github.com/easyp-tech/protoc-gen-apidoc/cmd/protoc-gen-apidoc@latest
+go install github.com/easyp-tech/protoc-gen-easydoc/cmd/protoc-gen-easydoc@latest
 ```
 
 ### From Source
 
 ```bash
-git clone https://github.com/easyp-tech/protoc-gen-apidoc.git
-cd protoc-gen-apidoc
-go build -o protoc-gen-apidoc ./cmd/protoc-gen-apidoc
+git clone https://github.com/easyp-tech/protoc-gen-easydoc.git
+cd protoc-gen-easydoc
+go build -o protoc-gen-easydoc ./cmd/protoc-gen-easydoc
 ```
 
 ## 🚀 Quick Start
@@ -43,7 +43,7 @@ Generate HTML documentation (default):
 
 ```bash
 protoc \
-  --apidoc_out=./docs \
+  --easydoc_out=./docs \
   -I . \
   your_service.proto
 ```
@@ -52,8 +52,8 @@ Generate specific formats:
 
 ```bash
 protoc \
-  --apidoc_out=./docs \
-  --apidoc_opt=formats=html|json|md \
+  --easydoc_out=./docs \
+  --easydoc_opt=formats=html|json|md \
   -I . \
   your_service.proto
 ```
@@ -65,7 +65,7 @@ Add to your `easyp.yaml`:
 ```yaml
 generate:
   plugins:
-    - name: apidoc
+    - name: easydoc
       out: docs
       opts:
         formats: "html|json|md"
@@ -366,8 +366,8 @@ The `examples/` directory contains comprehensive examples:
 ```bash
 cd examples
 protoc \
-  --apidoc_out=. \
-  --apidoc_opt=formats=html|json|md \
+  --easydoc_out=. \
+  --easydoc_opt=formats=html|json|md \
   -I . \
   -I /path/to/googleapis \
   -I /path/to/protoc-gen-validate \
@@ -388,8 +388,8 @@ Available formats: `html`, `json`, `md`
 
 ```bash
 protoc \
-  --apidoc_out=./docs \
-  --apidoc_opt=formats=html|json|md \
+  --easydoc_out=./docs \
+  --easydoc_opt=formats=html|json|md \
   -I . \
   api/*.proto
 ```

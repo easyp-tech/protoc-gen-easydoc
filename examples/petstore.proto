@@ -1,4 +1,4 @@
-// Petstore API — comprehensive example demonstrating all protoc-gen-apidoc features.
+// Petstore API — comprehensive example demonstrating all protoc-gen-easydoc features.
 //
 // This example showcases:
 // - REST API with grpc-gateway (google.api.http annotations)

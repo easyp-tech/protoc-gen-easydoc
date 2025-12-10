@@ -1,6 +1,6 @@
 # Examples
 
-This directory contains example protobuf files demonstrating all features supported by `protoc-gen-apidoc`.
+This directory contains example protobuf files demonstrating all features supported by `protoc-gen-easydoc`.
 
 ## Petstore API
 
@@ -91,7 +91,7 @@ The `petstore.proto` file is a comprehensive example showcasing:
 
 ```bash
 # Install the plugin
-go install github.com/easyp-tech/protoc-gen-apidoc/cmd/protoc-gen-apidoc@latest
+go install github.com/easyp-tech/protoc-gen-easydoc/cmd/protoc-gen-easydoc@latest
 
 # Ensure dependencies are available
 # - google/api/annotations.proto (grpc-gateway)
@@ -104,8 +104,8 @@ go install github.com/easyp-tech/protoc-gen-apidoc/cmd/protoc-gen-apidoc@latest
 
 ```bash
 protoc \
-  --apidoc_out=. \
-  --apidoc_opt=format=html \
+  --easydoc_out=. \
+  --easydoc_opt=formats=html \
   -I . \
   -I /path/to/googleapis \
   -I /path/to/protoc-gen-validate \
@@ -116,8 +116,8 @@ protoc \
 
 ```bash
 protoc \
-  --apidoc_out=. \
-  --apidoc_opt=format=json \
+  --easydoc_out=. \
+  --easydoc_opt=formats=json \
   -I . \
   -I /path/to/googleapis \
   -I /path/to/protoc-gen-validate \
@@ -128,8 +128,8 @@ protoc \
 
 ```bash
 protoc \
-  --apidoc_out=. \
-  --apidoc_opt=format=md \
+  --easydoc_out=. \
+  --easydoc_opt=formats=md \
   -I . \
   -I /path/to/googleapis \
   -I /path/to/protoc-gen-validate \
@@ -143,9 +143,10 @@ If you're using [easyp](https://github.com/easyp-tech/easyp), add to your `easyp
 ```yaml
 generate:
   plugins:
-    - name: apidoc
+    - name: easydoc
       out: docs
-      opt: format=html
+      opts:
+        formats: "html"
 ```
 
 Then run:

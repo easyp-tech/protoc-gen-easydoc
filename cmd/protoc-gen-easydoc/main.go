@@ -7,7 +7,7 @@ import (
 	"google.golang.org/protobuf/compiler/protogen"
 	"google.golang.org/protobuf/types/pluginpb"
 
-	"github.com/easyp-tech/protoc-gen-apidoc/internal/renderer"
+	"github.com/easyp-tech/protoc-gen-easydoc/internal/renderer"
 )
 
 func main() {

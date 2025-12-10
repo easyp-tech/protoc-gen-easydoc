@@ -1,4 +1,4 @@
-module github.com/easyp-tech/protoc-gen-apidoc
+module github.com/easyp-tech/protoc-gen-easydoc
 
 go 1.25
 

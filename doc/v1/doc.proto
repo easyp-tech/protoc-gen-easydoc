@@ -31,7 +31,7 @@ package doc.v1;
 
 import "google/protobuf/descriptor.proto";
 
-option go_package = "github.com/easyp-tech/protoc-gen-apidoc/doc/v1;docv1";
+option go_package = "github.com/easyp-tech/protoc-gen-easydoc/doc/v1;docv1";
 
 // Well-known field formats.
 // Provide IDE autocompletion and meaningful example generation.

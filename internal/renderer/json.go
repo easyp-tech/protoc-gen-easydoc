@@ -14,7 +14,7 @@ import (
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/descriptorpb"
 
-	docv1 "github.com/easyp-tech/protoc-gen-apidoc/doc/v1"
+	docv1 "github.com/easyp-tech/protoc-gen-easydoc/doc/v1"
 )
 
 // Documentation represents the complete documentation for a proto file.

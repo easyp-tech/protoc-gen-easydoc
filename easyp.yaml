@@ -7,7 +7,7 @@ generate:
     - directory: "examples"
     - directory: "doc"
   plugins:
-    - name: apidoc
+    - name: easydoc
       out: .
       opts:
         formats: "json|jopa|md"

@@ -13,7 +13,7 @@ package examples.doc;
 
 import "doc/v1/doc.proto";
 
-option go_package = "github.com/easyp-tech/protoc-gen-apidoc/examples;examples";
+option go_package = "github.com/easyp-tech/protoc-gen-easydoc/examples;examples";
 
 // AccountService manages user accounts.
 service AccountService {
