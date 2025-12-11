@@ -71,6 +71,18 @@ generate:
         formats: "html|json|md"
 ```
 
+With `source_relative` paths (flat output):
+
+```yaml
+generate:
+  plugins:
+    - name: easydoc
+      out: docs
+      opts:
+        formats: "html|json|md"
+        paths: "source_relative"
+```
+
 Then run:
 
 ```bash
@@ -381,17 +393,37 @@ protoc \
 | Option | Default | Description |
 |--------|---------|-------------|
 | `formats` | `html` | Output formats separated by `\|` (pipe) |
+| `paths` | *(empty)* | Output path mode: `source_relative` or empty for default |
 
 Available formats: `html`, `json`, `md`
 
-### Example
+### Output Path Modes
+
+| Mode | Description | Example |
+|------|-------------|---------|
+| *(default)* | Preserves input directory structure | `api/v1/pet.proto` → `docs/api/v1/pet.html` |
+| `source_relative` | Outputs only filename, no directories | `api/v1/pet.proto` → `docs/pet.html` |
+
+### Examples
+
+**Default mode** (preserves directory structure):
 
 ```bash
 protoc \
   --easydoc_out=./docs \
   --easydoc_opt=formats=html|json|md \
   -I . \
-  api/*.proto
+  api/v1/*.proto
+```
+
+**Source-relative mode** (flat output):
+
+```bash
+protoc \
+  --easydoc_out=./docs \
+  --easydoc_opt=paths=source_relative,formats=html|json|md \
+  -I . \
+  api/v1/*.proto
 ```
 
 ## 🤝 Example Generation Priority

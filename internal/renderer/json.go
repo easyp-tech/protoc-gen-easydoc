@@ -635,16 +635,22 @@ func fieldLabel(f *protogen.Field) string {
 		return ""
 	}
 
-	switch f.Desc.Cardinality() {
-	case protoreflect.Optional:
-		return "optional"
-	case protoreflect.Required:
-		return "required"
-	case protoreflect.Repeated:
+	if f.Desc.IsList() {
 		return "repeated"
-	default:
-		return ""
 	}
+
+	// In proto3, only show "optional" if the field explicitly uses the optional keyword
+	// (which enables presence tracking). Regular fields should have no label.
+	if f.Desc.HasOptionalKeyword() {
+		return "optional"
+	}
+
+	// Proto2 required fields
+	if f.Desc.Cardinality() == protoreflect.Required {
+		return "required"
+	}
+
+	return ""
 }
 
 func buildReservedMessage(msg *protogen.Message) *Reserved {

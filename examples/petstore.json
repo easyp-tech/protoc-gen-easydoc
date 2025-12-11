@@ -439,7 +439,6 @@
           "name": "id",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Unique identifier for the pet (UUID v4).",
           "json_name": "id",
           "behaviors": [
@@ -455,7 +454,6 @@
           "name": "name",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Display name of the pet.\n\nMust be unique within the category.",
           "json_name": "name",
           "behaviors": [
@@ -477,7 +475,6 @@
             "name": "Category",
             "full_name": "petstore.v1.Pet.Category"
           },
-          "label": "optional",
           "description": "Category classifying the type of pet.",
           "json_name": "category",
           "behaviors": [
@@ -498,7 +495,6 @@
             "name": "Status",
             "full_name": "petstore.v1.Pet.Status"
           },
-          "label": "optional",
           "description": "Current availability status.",
           "json_name": "status",
           "behaviors": [
@@ -545,7 +541,6 @@
             "name": "Money",
             "full_name": "petstore.v1.Money"
           },
-          "label": "optional",
           "description": "Sale price.",
           "json_name": "price",
           "behaviors": [
@@ -556,7 +551,6 @@
           "name": "description",
           "number": 8,
           "type": "string",
-          "label": "optional",
           "description": "Detailed description supporting **Markdown** formatting.",
           "json_name": "description",
           "validation": {
@@ -573,7 +567,6 @@
             "name": "BiologicalInfo",
             "full_name": "petstore.v1.Pet.BiologicalInfo"
           },
-          "label": "optional",
           "description": "Biological details about the pet.",
           "json_name": "bio"
         },
@@ -607,7 +600,6 @@
             "name": "Struct",
             "full_name": "google.protobuf.Struct"
           },
-          "label": "optional",
           "description": "Extended metadata as structured data.\n\nAllows arbitrary JSON-like structures for advanced use cases.",
           "json_name": "metadata"
         },
@@ -619,7 +611,6 @@
             "name": "Timestamp",
             "full_name": "google.protobuf.Timestamp"
           },
-          "label": "optional",
           "description": "When the pet was added to the store.",
           "json_name": "createdAt",
           "behaviors": [
@@ -634,7 +625,6 @@
             "name": "Timestamp",
             "full_name": "google.protobuf.Timestamp"
           },
-          "label": "optional",
           "description": "When the pet record was last modified.",
           "json_name": "updatedAt",
           "behaviors": [
@@ -645,7 +635,6 @@
           "name": "store_id",
           "number": 14,
           "type": "string",
-          "label": "optional",
           "description": "Store location identifier.\n\n**Deprecated:** Use `locations` field instead for multi-location support.",
           "json_name": "storeId",
           "deprecated": true,
@@ -676,7 +665,6 @@
             "name": "Duration",
             "full_name": "google.protobuf.Duration"
           },
-          "label": "optional",
           "description": "Average time the pet spends in the store before adoption.",
           "json_name": "avgStayDuration"
         },
@@ -688,7 +676,6 @@
             "name": "BoolValue",
             "full_name": "google.protobuf.BoolValue"
           },
-          "label": "optional",
           "description": "Whether this pet is featured on the homepage.",
           "json_name": "isFeatured"
         }
@@ -701,7 +688,6 @@
               "name": "contact_email",
               "number": 16,
               "type": "string",
-              "label": "optional",
               "description": "Email for inquiries.",
               "json_name": "contactEmail",
               "oneof": "contact_preference",
@@ -715,7 +701,6 @@
               "name": "contact_phone",
               "number": 17,
               "type": "string",
-              "label": "optional",
               "description": "Phone number for inquiries.",
               "json_name": "contactPhone",
               "oneof": "contact_preference",
@@ -729,7 +714,6 @@
               "name": "contact_url",
               "number": 18,
               "type": "string",
-              "label": "optional",
               "description": "Contact form URL.",
               "json_name": "contactUrl",
               "oneof": "contact_preference",
@@ -762,7 +746,6 @@
               "name": "breed",
               "number": 1,
               "type": "string",
-              "label": "optional",
               "description": "Breed or species name.\n\nExamples: \"Golden Retriever\", \"Persian\", \"Cockatiel\"",
               "json_name": "breed",
               "validation": {
@@ -779,7 +762,6 @@
                 "name": "Age",
                 "full_name": "petstore.v1.Pet.BiologicalInfo.Age"
               },
-              "label": "optional",
               "description": "Age of the pet.",
               "json_name": "age"
             },
@@ -791,7 +773,6 @@
                 "name": "Sex",
                 "full_name": "petstore.v1.Pet.BiologicalInfo.Sex"
               },
-              "label": "optional",
               "description": "Sex of the pet.",
               "json_name": "sex",
               "validation": {
@@ -804,7 +785,6 @@
               "name": "weight_kg",
               "number": 4,
               "type": "double",
-              "label": "optional",
               "description": "Weight in kilograms.",
               "json_name": "weightKg",
               "validation": {
@@ -818,7 +798,6 @@
               "name": "color",
               "number": 5,
               "type": "string",
-              "label": "optional",
               "description": "Color or coloring pattern.",
               "json_name": "color",
               "validation": {
@@ -831,7 +810,6 @@
               "name": "is_neutered",
               "number": 6,
               "type": "bool",
-              "label": "optional",
               "description": "Whether the pet is spayed/neutered.",
               "json_name": "isNeutered"
             },
@@ -876,7 +854,6 @@
                   "name": "years",
                   "number": 1,
                   "type": "int32",
-                  "label": "optional",
                   "description": "Years component.",
                   "json_name": "years",
                   "validation": {
@@ -890,7 +867,6 @@
                   "name": "months",
                   "number": 2,
                   "type": "int32",
-                  "label": "optional",
                   "description": "Months component (0-11).",
                   "json_name": "months",
                   "validation": {
@@ -911,7 +887,6 @@
                   "name": "name",
                   "number": 1,
                   "type": "string",
-                  "label": "optional",
                   "description": "Name of the vaccine.",
                   "json_name": "name",
                   "validation": {
@@ -929,7 +904,6 @@
                     "name": "Timestamp",
                     "full_name": "google.protobuf.Timestamp"
                   },
-                  "label": "optional",
                   "description": "Date administered.",
                   "json_name": "date"
                 },
@@ -941,7 +915,6 @@
                     "name": "Timestamp",
                     "full_name": "google.protobuf.Timestamp"
                   },
-                  "label": "optional",
                   "description": "Expiration date (if applicable).",
                   "json_name": "expiresAt"
                 },
@@ -949,7 +922,6 @@
                   "name": "veterinarian",
                   "number": 4,
                   "type": "string",
-                  "label": "optional",
                   "description": "Veterinarian who administered.",
                   "json_name": "veterinarian",
                   "validation": {
@@ -1091,7 +1063,6 @@
           "name": "amount",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Amount in decimal string format.\n\nUse string to avoid floating-point precision issues.\nExamples: \"10.00\", \"299.99\", \"1000\"",
           "json_name": "amount",
           "behaviors": [
@@ -1107,7 +1078,6 @@
           "name": "currency",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "ISO 4217 currency code.\n\nExamples: \"USD\", \"EUR\", \"GBP\"",
           "json_name": "currency",
           "behaviors": [
@@ -1135,7 +1105,6 @@
             "name": "EventType",
             "full_name": "petstore.v1.PetEvent.EventType"
           },
-          "label": "optional",
           "description": "Type of event.",
           "json_name": "type"
         },
@@ -1147,7 +1116,6 @@
             "name": "Pet",
             "full_name": "petstore.v1.Pet"
           },
-          "label": "optional",
           "description": "The pet that was affected.",
           "json_name": "pet"
         },
@@ -1159,7 +1127,6 @@
             "name": "Timestamp",
             "full_name": "google.protobuf.Timestamp"
           },
-          "label": "optional",
           "description": "When the event occurred.",
           "json_name": "timestamp"
         },
@@ -1167,7 +1134,6 @@
           "name": "actor_id",
           "number": 4,
           "type": "string",
-          "label": "optional",
           "description": "User who triggered the event (if applicable).",
           "json_name": "actorId"
         }
@@ -1220,7 +1186,6 @@
           "name": "pet_id",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "ID of the pet to retrieve.",
           "json_name": "petId",
           "behaviors": [
@@ -1240,7 +1205,6 @@
             "name": "FieldMask",
             "full_name": "google.protobuf.FieldMask"
           },
-          "label": "optional",
           "description": "Fields to include in the response.\n\nIf not specified, all fields are returned.\nUse this to reduce response size for bandwidth optimization.\n\nExamples: `\"name,status,price\"`, `\"bio.breed,bio.age\"`",
           "json_name": "fieldMask"
         }
@@ -1259,7 +1223,6 @@
             "name": "Pet",
             "full_name": "petstore.v1.Pet"
           },
-          "label": "optional",
           "description": "The requested pet.",
           "json_name": "pet"
         }
@@ -1274,7 +1237,6 @@
           "name": "page_size",
           "number": 1,
           "type": "int32",
-          "label": "optional",
           "description": "Maximum number of pets to return.\n\nDefault: 20, Maximum: 100",
           "json_name": "pageSize",
           "validation": {
@@ -1288,7 +1250,6 @@
           "name": "page_token",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Pagination token from previous response.",
           "json_name": "pageToken",
           "validation": {
@@ -1352,7 +1313,6 @@
             "name": "Money",
             "full_name": "petstore.v1.Money"
           },
-          "label": "optional",
           "description": "Minimum price filter.",
           "json_name": "minPrice"
         },
@@ -1364,7 +1324,6 @@
             "name": "Money",
             "full_name": "petstore.v1.Money"
           },
-          "label": "optional",
           "description": "Maximum price filter.",
           "json_name": "maxPrice"
         },
@@ -1376,7 +1335,6 @@
             "name": "SortOrder",
             "full_name": "petstore.v1.ListPetsRequest.SortOrder"
           },
-          "label": "optional",
           "description": "Sort order for results.",
           "json_name": "sortOrder"
         },
@@ -1384,7 +1342,6 @@
           "name": "location_id",
           "number": 9,
           "type": "string",
-          "label": "optional",
           "description": "Filter by store location.",
           "json_name": "locationId",
           "validation": {
@@ -1468,7 +1425,6 @@
           "name": "next_page_token",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Token for the next page.\n\nEmpty if this is the last page.",
           "json_name": "nextPageToken"
         },
@@ -1476,7 +1432,6 @@
           "name": "total_count",
           "number": 3,
           "type": "int32",
-          "label": "optional",
           "description": "Total count of matching pets (across all pages).",
           "json_name": "totalCount"
         }
@@ -1491,7 +1446,6 @@
           "name": "query",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Search query string.\n\nSupports full-text search with advanced syntax:\n- Exact phrase: `\"golden retriever\"`\n- Boolean: `dog OR cat`\n- Field search: `name:max`\n- Exclusion: `-sold`",
           "json_name": "query",
           "behaviors": [
@@ -1508,7 +1462,6 @@
           "name": "page_size",
           "number": 2,
           "type": "int32",
-          "label": "optional",
           "description": "Maximum results to return.",
           "json_name": "pageSize",
           "validation": {
@@ -1522,7 +1475,6 @@
           "name": "page_token",
           "number": 3,
           "type": "string",
-          "label": "optional",
           "description": "Pagination token.",
           "json_name": "pageToken",
           "validation": {
@@ -1535,7 +1487,6 @@
           "name": "fuzzy",
           "number": 4,
           "type": "bool",
-          "label": "optional",
           "description": "Enable fuzzy matching for typo tolerance.",
           "json_name": "fuzzy"
         },
@@ -1543,7 +1494,6 @@
           "name": "highlight",
           "number": 5,
           "type": "bool",
-          "label": "optional",
           "description": "Highlight matching terms in results.",
           "json_name": "highlight"
         }
@@ -1570,7 +1520,6 @@
           "name": "next_page_token",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Token for next page.",
           "json_name": "nextPageToken"
         },
@@ -1578,7 +1527,6 @@
           "name": "total_count",
           "number": 3,
           "type": "int32",
-          "label": "optional",
           "description": "Total matching results.",
           "json_name": "totalCount"
         },
@@ -1590,7 +1538,6 @@
             "name": "Duration",
             "full_name": "google.protobuf.Duration"
           },
-          "label": "optional",
           "description": "Search took this long.",
           "json_name": "took"
         }
@@ -1609,7 +1556,6 @@
                 "name": "Pet",
                 "full_name": "petstore.v1.Pet"
               },
-              "label": "optional",
               "description": "The matching pet.",
               "json_name": "pet"
             },
@@ -1617,7 +1563,6 @@
               "name": "score",
               "number": 2,
               "type": "float",
-              "label": "optional",
               "description": "Relevance score (0.0 - 1.0).",
               "json_name": "score"
             },
@@ -1655,7 +1600,6 @@
             "name": "Pet",
             "full_name": "petstore.v1.Pet"
           },
-          "label": "optional",
           "description": "Pet to create.\n\nThe `id`, `status`, `created_at`, and `updated_at` fields are ignored.",
           "json_name": "pet",
           "behaviors": [
@@ -1669,7 +1613,6 @@
           "name": "idempotency_key",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Idempotency key to prevent duplicate creation.\n\nIf provided, subsequent requests with the same key will return\nthe existing pet instead of creating a duplicate.",
           "json_name": "idempotencyKey",
           "validation": {
@@ -1693,7 +1636,6 @@
             "name": "Pet",
             "full_name": "petstore.v1.Pet"
           },
-          "label": "optional",
           "description": "The created pet with server-generated fields populated.",
           "json_name": "pet"
         }
@@ -1708,7 +1650,6 @@
           "name": "pet_id",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "ID of the pet to update.",
           "json_name": "petId",
           "behaviors": [
@@ -1728,7 +1669,6 @@
             "name": "Pet",
             "full_name": "petstore.v1.Pet"
           },
-          "label": "optional",
           "description": "Updated pet data.",
           "json_name": "pet",
           "behaviors": [
@@ -1746,7 +1686,6 @@
             "name": "FieldMask",
             "full_name": "google.protobuf.FieldMask"
           },
-          "label": "optional",
           "description": "Fields to update.\n\nIf not specified, all provided fields are updated.\nFor partial updates, specify only the fields to change.",
           "json_name": "updateMask"
         }
@@ -1765,7 +1704,6 @@
             "name": "Pet",
             "full_name": "petstore.v1.Pet"
           },
-          "label": "optional",
           "description": "The updated pet.",
           "json_name": "pet"
         }
@@ -1780,7 +1718,6 @@
           "name": "pet_id",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "ID of the pet to delete.",
           "json_name": "petId",
           "behaviors": [
@@ -1796,7 +1733,6 @@
           "name": "force",
           "number": 2,
           "type": "bool",
-          "label": "optional",
           "description": "Force deletion even if pet has pending orders.\n\nDefault: false — deletion fails if there are pending orders.",
           "json_name": "force"
         }
@@ -1811,7 +1747,6 @@
           "name": "pet_id",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "ID of the pet.",
           "json_name": "petId",
           "behaviors": [
@@ -1827,7 +1762,6 @@
           "name": "image_data",
           "number": 2,
           "type": "bytes",
-          "label": "optional",
           "description": "Image data as bytes.",
           "json_name": "imageData",
           "behaviors": [
@@ -1844,7 +1778,6 @@
           "name": "content_type",
           "number": 3,
           "type": "string",
-          "label": "optional",
           "description": "MIME type of the image.\n\nSupported: `image/jpeg`, `image/png`, `image/webp`",
           "json_name": "contentType",
           "behaviors": [
@@ -1860,7 +1793,6 @@
           "name": "alt_text",
           "number": 4,
           "type": "string",
-          "label": "optional",
           "description": "Alt text for accessibility.",
           "json_name": "altText",
           "validation": {
@@ -1873,7 +1805,6 @@
           "name": "set_as_primary",
           "number": 5,
           "type": "bool",
-          "label": "optional",
           "description": "Set as primary image.",
           "json_name": "setAsPrimary"
         }
@@ -1888,7 +1819,6 @@
           "name": "image_url",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "URL of the uploaded image.",
           "json_name": "imageUrl"
         },
@@ -1896,7 +1826,6 @@
           "name": "thumbnail_url",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Generated thumbnail URL.",
           "json_name": "thumbnailUrl"
         }
@@ -1952,7 +1881,6 @@
             "name": "Timestamp",
             "full_name": "google.protobuf.Timestamp"
           },
-          "label": "optional",
           "description": "Resume from a specific point in the stream.\n\nUse the `timestamp` from the last received event to resume.",
           "json_name": "resumeFrom"
         }
@@ -1979,7 +1907,6 @@
           "name": "success_count",
           "number": 2,
           "type": "int32",
-          "label": "optional",
           "description": "Number of pets successfully created.",
           "json_name": "successCount"
         },
@@ -2018,7 +1945,6 @@
                 "name": "PetChange",
                 "full_name": "petstore.v1.PetSyncRequest.PetChange"
               },
-              "label": "optional",
               "description": "Send local changes to server.",
               "json_name": "localChange",
               "oneof": "operation"
@@ -2031,7 +1957,6 @@
                 "name": "SyncAck",
                 "full_name": "petstore.v1.PetSyncRequest.SyncAck"
               },
-              "label": "optional",
               "description": "Acknowledge receipt of server change.",
               "json_name": "ack",
               "oneof": "operation"
@@ -2049,7 +1974,6 @@
               "name": "local_id",
               "number": 1,
               "type": "string",
-              "label": "optional",
               "description": "Local ID (client-generated).",
               "json_name": "localId"
             },
@@ -2061,7 +1985,6 @@
                 "name": "Pet",
                 "full_name": "petstore.v1.Pet"
               },
-              "label": "optional",
               "description": "The pet data.",
               "json_name": "pet"
             },
@@ -2073,7 +1996,6 @@
                 "name": "ChangeType",
                 "full_name": "petstore.v1.PetSyncRequest.ChangeType"
               },
-              "label": "optional",
               "description": "Type of change.",
               "json_name": "type"
             },
@@ -2085,7 +2007,6 @@
                 "name": "Timestamp",
                 "full_name": "google.protobuf.Timestamp"
               },
-              "label": "optional",
               "description": "Client timestamp of the change.",
               "json_name": "clientTimestamp"
             }
@@ -2100,7 +2021,6 @@
               "name": "change_id",
               "number": 1,
               "type": "string",
-              "label": "optional",
               "description": "Server change ID being acknowledged.",
               "json_name": "changeId"
             }
@@ -2149,7 +2069,6 @@
                 "name": "ChangeConfirmation",
                 "full_name": "petstore.v1.PetSyncResponse.ChangeConfirmation"
               },
-              "label": "optional",
               "description": "Confirmation of client change.",
               "json_name": "confirmation",
               "oneof": "response"
@@ -2162,7 +2081,6 @@
                 "name": "ServerChange",
                 "full_name": "petstore.v1.PetSyncResponse.ServerChange"
               },
-              "label": "optional",
               "description": "Server-side change to apply locally.",
               "json_name": "serverChange",
               "oneof": "response"
@@ -2175,7 +2093,6 @@
                 "name": "SyncConflict",
                 "full_name": "petstore.v1.PetSyncResponse.SyncConflict"
               },
-              "label": "optional",
               "description": "Conflict requiring resolution.",
               "json_name": "conflict",
               "oneof": "response"
@@ -2193,7 +2110,6 @@
               "name": "local_id",
               "number": 1,
               "type": "string",
-              "label": "optional",
               "description": "Local ID from the request.",
               "json_name": "localId"
             },
@@ -2201,7 +2117,6 @@
               "name": "server_id",
               "number": 2,
               "type": "string",
-              "label": "optional",
               "description": "Server-assigned ID (for creates).",
               "json_name": "serverId"
             },
@@ -2213,7 +2128,6 @@
                 "name": "Timestamp",
                 "full_name": "google.protobuf.Timestamp"
               },
-              "label": "optional",
               "description": "Server timestamp of the change.",
               "json_name": "serverTimestamp"
             }
@@ -2228,7 +2142,6 @@
               "name": "change_id",
               "number": 1,
               "type": "string",
-              "label": "optional",
               "description": "Unique ID for this change (for ack).",
               "json_name": "changeId"
             },
@@ -2240,7 +2153,6 @@
                 "name": "Pet",
                 "full_name": "petstore.v1.Pet"
               },
-              "label": "optional",
               "description": "The pet data.",
               "json_name": "pet"
             },
@@ -2252,7 +2164,6 @@
                 "name": "ChangeType",
                 "full_name": "petstore.v1.PetSyncRequest.ChangeType"
               },
-              "label": "optional",
               "description": "Type of change.",
               "json_name": "type"
             },
@@ -2264,7 +2175,6 @@
                 "name": "Timestamp",
                 "full_name": "google.protobuf.Timestamp"
               },
-              "label": "optional",
               "description": "Server timestamp.",
               "json_name": "timestamp"
             }
@@ -2279,7 +2189,6 @@
               "name": "local_id",
               "number": 1,
               "type": "string",
-              "label": "optional",
               "description": "Local ID of the conflicting change.",
               "json_name": "localId"
             },
@@ -2291,7 +2200,6 @@
                 "name": "Pet",
                 "full_name": "petstore.v1.Pet"
               },
-              "label": "optional",
               "description": "Client's version.",
               "json_name": "clientVersion"
             },
@@ -2303,7 +2211,6 @@
                 "name": "Pet",
                 "full_name": "petstore.v1.Pet"
               },
-              "label": "optional",
               "description": "Server's version.",
               "json_name": "serverVersion"
             },
@@ -2315,7 +2222,6 @@
                 "name": "ResolutionStrategy",
                 "full_name": "petstore.v1.PetSyncResponse.SyncConflict.ResolutionStrategy"
               },
-              "label": "optional",
               "description": "Suggested resolution.",
               "json_name": "suggestedResolution"
             }
@@ -2364,7 +2270,6 @@
             "name": "Timestamp",
             "full_name": "google.protobuf.Timestamp"
           },
-          "label": "optional",
           "description": "Time range for statistics.",
           "json_name": "startTime"
         },
@@ -2376,7 +2281,6 @@
             "name": "Timestamp",
             "full_name": "google.protobuf.Timestamp"
           },
-          "label": "optional",
           "json_name": "endTime"
         }
       ]
@@ -2391,7 +2295,6 @@
           "name": "total_pets",
           "number": 1,
           "type": "int32",
-          "label": "optional",
           "description": "Total number of pets.",
           "json_name": "totalPets"
         },
@@ -2437,7 +2340,6 @@
             "name": "Money",
             "full_name": "petstore.v1.Money"
           },
-          "label": "optional",
           "description": "Average price.",
           "json_name": "averagePrice"
         }
@@ -2452,7 +2354,6 @@
           "name": "id",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Unique order identifier.",
           "json_name": "id",
           "behaviors": [
@@ -2468,7 +2369,6 @@
           "name": "pet_id",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "ID of the pet being ordered.",
           "json_name": "petId",
           "behaviors": [
@@ -2484,7 +2384,6 @@
           "name": "quantity",
           "number": 3,
           "type": "int32",
-          "label": "optional",
           "description": "Quantity ordered.",
           "json_name": "quantity",
           "behaviors": [
@@ -2505,7 +2404,6 @@
             "name": "Timestamp",
             "full_name": "google.protobuf.Timestamp"
           },
-          "label": "optional",
           "description": "Requested ship date.",
           "json_name": "shipDate",
           "validation": {
@@ -2522,7 +2420,6 @@
             "name": "Status",
             "full_name": "petstore.v1.Order.Status"
           },
-          "label": "optional",
           "description": "Current order status.",
           "json_name": "status",
           "behaviors": [
@@ -2537,7 +2434,6 @@
             "name": "Timestamp",
             "full_name": "google.protobuf.Timestamp"
           },
-          "label": "optional",
           "description": "When the order was placed.",
           "json_name": "createdAt",
           "behaviors": [
@@ -2552,7 +2448,6 @@
             "name": "Money",
             "full_name": "petstore.v1.Money"
           },
-          "label": "optional",
           "description": "Total order amount.",
           "json_name": "total",
           "behaviors": [
@@ -2567,7 +2462,6 @@
             "name": "Address",
             "full_name": "petstore.v1.Address"
           },
-          "label": "optional",
           "description": "Shipping address.",
           "json_name": "shippingAddress",
           "behaviors": [
@@ -2578,7 +2472,6 @@
           "name": "complete",
           "number": 9,
           "type": "bool",
-          "label": "optional",
           "description": "Order completion (successfully delivered or cancelled).",
           "json_name": "complete",
           "behaviors": [
@@ -2634,7 +2527,6 @@
           "name": "line1",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Street address line 1.",
           "json_name": "line1",
           "behaviors": [
@@ -2651,7 +2543,6 @@
           "name": "line2",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Street address line 2 (apartment, suite, etc.).",
           "json_name": "line2",
           "validation": {
@@ -2664,7 +2555,6 @@
           "name": "city",
           "number": 3,
           "type": "string",
-          "label": "optional",
           "description": "City name.",
           "json_name": "city",
           "behaviors": [
@@ -2681,7 +2571,6 @@
           "name": "state",
           "number": 4,
           "type": "string",
-          "label": "optional",
           "description": "State or province.",
           "json_name": "state",
           "validation": {
@@ -2694,7 +2583,6 @@
           "name": "postal_code",
           "number": 5,
           "type": "string",
-          "label": "optional",
           "description": "Postal/ZIP code.",
           "json_name": "postalCode",
           "behaviors": [
@@ -2711,7 +2599,6 @@
           "name": "country",
           "number": 6,
           "type": "string",
-          "label": "optional",
           "description": "ISO 3166-1 alpha-2 country code.",
           "json_name": "country",
           "behaviors": [
@@ -2735,7 +2622,6 @@
           "name": "location_id",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Filter by store location.",
           "json_name": "locationId",
           "validation": {
@@ -2776,7 +2662,6 @@
             "name": "Timestamp",
             "full_name": "google.protobuf.Timestamp"
           },
-          "label": "optional",
           "description": "Last updated timestamp.",
           "json_name": "updatedAt"
         }
@@ -2795,7 +2680,6 @@
             "name": "Order",
             "full_name": "petstore.v1.Order"
           },
-          "label": "optional",
           "description": "Order to place.",
           "json_name": "order",
           "behaviors": [
@@ -2820,7 +2704,6 @@
             "name": "Order",
             "full_name": "petstore.v1.Order"
           },
-          "label": "optional",
           "description": "The placed order with server-generated fields.",
           "json_name": "order"
         },
@@ -2832,7 +2715,6 @@
             "name": "Timestamp",
             "full_name": "google.protobuf.Timestamp"
           },
-          "label": "optional",
           "description": "Estimated delivery date.",
           "json_name": "estimatedDelivery"
         }
@@ -2847,7 +2729,6 @@
           "name": "order_id",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "ID of the order to retrieve.",
           "json_name": "orderId",
           "behaviors": [
@@ -2874,7 +2755,6 @@
             "name": "Order",
             "full_name": "petstore.v1.Order"
           },
-          "label": "optional",
           "description": "The requested order.",
           "json_name": "order"
         },
@@ -2886,7 +2766,6 @@
             "name": "Pet",
             "full_name": "petstore.v1.Pet"
           },
-          "label": "optional",
           "description": "Related pet information.",
           "json_name": "pet"
         }
@@ -2901,7 +2780,6 @@
           "name": "order_id",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "ID of the order to cancel.",
           "json_name": "orderId",
           "behaviors": [
@@ -2917,7 +2795,6 @@
           "name": "reason",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Reason for cancellation.",
           "json_name": "reason",
           "validation": {
@@ -2937,7 +2814,6 @@
           "name": "page_size",
           "number": 1,
           "type": "int32",
-          "label": "optional",
           "description": "Maximum orders to return.",
           "json_name": "pageSize",
           "validation": {
@@ -2951,7 +2827,6 @@
           "name": "page_token",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Pagination token.",
           "json_name": "pageToken",
           "validation": {
@@ -2995,7 +2870,6 @@
           "name": "next_page_token",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Token for next page.",
           "json_name": "nextPageToken"
         },
@@ -3003,7 +2877,6 @@
           "name": "total_count",
           "number": 3,
           "type": "int32",
-          "label": "optional",
           "description": "Total order count.",
           "json_name": "totalCount"
         }
@@ -3018,7 +2891,6 @@
           "name": "id",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Unique user identifier.",
           "json_name": "id",
           "behaviors": [
@@ -3034,7 +2906,6 @@
           "name": "username",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Unique username.",
           "json_name": "username",
           "behaviors": [
@@ -3052,7 +2923,6 @@
           "name": "email",
           "number": 3,
           "type": "string",
-          "label": "optional",
           "description": "Email address.",
           "json_name": "email",
           "behaviors": [
@@ -3068,7 +2938,6 @@
           "name": "first_name",
           "number": 4,
           "type": "string",
-          "label": "optional",
           "description": "First name.",
           "json_name": "firstName",
           "validation": {
@@ -3081,7 +2950,6 @@
           "name": "last_name",
           "number": 5,
           "type": "string",
-          "label": "optional",
           "description": "Last name.",
           "json_name": "lastName",
           "validation": {
@@ -3094,7 +2962,6 @@
           "name": "phone",
           "number": 6,
           "type": "string",
-          "label": "optional",
           "description": "Phone number (E.164 format).",
           "json_name": "phone",
           "validation": {
@@ -3111,7 +2978,6 @@
             "name": "Status",
             "full_name": "petstore.v1.User.Status"
           },
-          "label": "optional",
           "description": "Account status.",
           "json_name": "status",
           "behaviors": [
@@ -3126,7 +2992,6 @@
             "name": "Timestamp",
             "full_name": "google.protobuf.Timestamp"
           },
-          "label": "optional",
           "description": "When the user registered.",
           "json_name": "createdAt",
           "behaviors": [
@@ -3141,7 +3006,6 @@
             "name": "Preferences",
             "full_name": "petstore.v1.User.Preferences"
           },
-          "label": "optional",
           "description": "User preferences.",
           "json_name": "preferences"
         }
@@ -3156,7 +3020,6 @@
               "name": "language",
               "number": 1,
               "type": "string",
-              "label": "optional",
               "description": "Preferred language (ISO 639-1).",
               "json_name": "language",
               "validation": {
@@ -3170,7 +3033,6 @@
               "name": "currency",
               "number": 2,
               "type": "string",
-              "label": "optional",
               "description": "Preferred currency (ISO 4217).",
               "json_name": "currency",
               "validation": {
@@ -3188,7 +3050,6 @@
                 "name": "NotificationSettings",
                 "full_name": "petstore.v1.User.Preferences.NotificationSettings"
               },
-              "label": "optional",
               "description": "Email notification settings.",
               "json_name": "notifications"
             }
@@ -3203,7 +3064,6 @@
                   "name": "order_updates",
                   "number": 1,
                   "type": "bool",
-                  "label": "optional",
                   "description": "Receive order updates.",
                   "json_name": "orderUpdates"
                 },
@@ -3211,7 +3071,6 @@
                   "name": "promotions",
                   "number": 2,
                   "type": "bool",
-                  "label": "optional",
                   "description": "Receive promotional emails.",
                   "json_name": "promotions"
                 },
@@ -3219,7 +3078,6 @@
                   "name": "newsletter",
                   "number": 3,
                   "type": "bool",
-                  "label": "optional",
                   "description": "Receive newsletter.",
                   "json_name": "newsletter"
                 }
@@ -3270,7 +3128,6 @@
             "name": "User",
             "full_name": "petstore.v1.User"
           },
-          "label": "optional",
           "description": "User data.",
           "json_name": "user",
           "behaviors": [
@@ -3284,7 +3141,6 @@
           "name": "password",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Password for the new account.\n\nRequirements:\n- Minimum 8 characters\n- At least one uppercase letter\n- At least one lowercase letter\n- At least one digit\n- At least one special character (!@#$%^\u0026*)",
           "json_name": "password",
           "behaviors": [
@@ -3313,7 +3169,6 @@
             "name": "User",
             "full_name": "petstore.v1.User"
           },
-          "label": "optional",
           "description": "The created user.",
           "json_name": "user"
         }
@@ -3328,7 +3183,6 @@
           "name": "username",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Username to look up.",
           "json_name": "username",
           "behaviors": [
@@ -3356,7 +3210,6 @@
             "name": "User",
             "full_name": "petstore.v1.User"
           },
-          "label": "optional",
           "description": "The requested user.",
           "json_name": "user"
         }
@@ -3371,7 +3224,6 @@
           "name": "username",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Username of the user to update.",
           "json_name": "username",
           "behaviors": [
@@ -3392,7 +3244,6 @@
             "name": "User",
             "full_name": "petstore.v1.User"
           },
-          "label": "optional",
           "description": "Updated user data.",
           "json_name": "user",
           "validation": {
@@ -3407,7 +3258,6 @@
             "name": "FieldMask",
             "full_name": "google.protobuf.FieldMask"
           },
-          "label": "optional",
           "description": "Fields to update.",
           "json_name": "updateMask"
         }
@@ -3426,7 +3276,6 @@
             "name": "User",
             "full_name": "petstore.v1.User"
           },
-          "label": "optional",
           "description": "The updated user.",
           "json_name": "user"
         }
@@ -3441,7 +3290,6 @@
           "name": "username",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Username of the user to delete.",
           "json_name": "username",
           "behaviors": [
@@ -3458,7 +3306,6 @@
           "name": "confirmation",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Confirmation phrase to prevent accidental deletion.\n\nMust be exactly: \"DELETE MY ACCOUNT\"",
           "json_name": "confirmation",
           "behaviors": [
@@ -3481,7 +3328,6 @@
           "name": "username",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Username or email.",
           "json_name": "username",
           "behaviors": [
@@ -3498,7 +3344,6 @@
           "name": "password",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Account password.",
           "json_name": "password",
           "behaviors": [
@@ -3515,7 +3360,6 @@
           "name": "remember_me",
           "number": 3,
           "type": "bool",
-          "label": "optional",
           "description": "Request a long-lived session (remember me).",
           "json_name": "rememberMe"
         }
@@ -3530,7 +3374,6 @@
           "name": "access_token",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "JWT access token.\n\nInclude in requests as: `Authorization: Bearer \u003caccess_token\u003e`",
           "json_name": "accessToken"
         },
@@ -3538,7 +3381,6 @@
           "name": "refresh_token",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Refresh token for obtaining new access tokens.",
           "json_name": "refreshToken"
         },
@@ -3550,7 +3392,6 @@
             "name": "Timestamp",
             "full_name": "google.protobuf.Timestamp"
           },
-          "label": "optional",
           "description": "When the access token expires.",
           "json_name": "expiresAt"
         },
@@ -3558,7 +3399,6 @@
           "name": "token_type",
           "number": 4,
           "type": "string",
-          "label": "optional",
           "description": "Token type (always \"Bearer\").",
           "json_name": "tokenType"
         },
@@ -3570,7 +3410,6 @@
             "name": "User",
             "full_name": "petstore.v1.User"
           },
-          "label": "optional",
           "description": "Authenticated user information.",
           "json_name": "user"
         }
@@ -3585,7 +3424,6 @@
           "name": "refresh_token",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Refresh token to invalidate.",
           "json_name": "refreshToken",
           "validation": {
@@ -3605,7 +3443,6 @@
           "name": "refresh_token",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Refresh token to exchange.",
           "json_name": "refreshToken",
           "behaviors": [
@@ -3628,7 +3465,6 @@
           "name": "access_token",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "New access token.",
           "json_name": "accessToken"
         },
@@ -3636,7 +3472,6 @@
           "name": "refresh_token",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "New refresh token (refresh tokens are rotated).",
           "json_name": "refreshToken"
         },
@@ -3648,7 +3483,6 @@
             "name": "Timestamp",
             "full_name": "google.protobuf.Timestamp"
           },
-          "label": "optional",
           "description": "When the new access token expires.",
           "json_name": "expiresAt"
         }
@@ -3663,7 +3497,6 @@
           "name": "page_size",
           "number": 1,
           "type": "int32",
-          "label": "optional",
           "description": "Maximum favorites to return.",
           "json_name": "pageSize",
           "validation": {
@@ -3677,7 +3510,6 @@
           "name": "page_token",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Pagination token.",
           "json_name": "pageToken",
           "validation": {
@@ -3709,7 +3541,6 @@
           "name": "next_page_token",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Token for next page.",
           "json_name": "nextPageToken"
         },
@@ -3717,7 +3548,6 @@
           "name": "total_count",
           "number": 3,
           "type": "int32",
-          "label": "optional",
           "description": "Total favorites count.",
           "json_name": "totalCount"
         }
@@ -3732,7 +3562,6 @@
           "name": "pet_id",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "ID of the pet to favorite.",
           "json_name": "petId",
           "behaviors": [
@@ -3755,7 +3584,6 @@
           "name": "pet_id",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "ID of the pet to unfavorite.",
           "json_name": "petId",
           "behaviors": [
@@ -3772,32 +3600,25 @@
   ],
   "imported_messages": [
     {
-      "name": "Duration",
-      "full_name": "google.protobuf.Duration",
-      "description": "A Duration represents a signed, fixed-length span of time represented\nas a count of seconds and fractions of seconds at nanosecond\nresolution. It is independent of any calendar and concepts like \"day\"\nor \"month\". It is related to Timestamp in that the difference between\ntwo Timestamp values is a Duration and it can be added or subtracted\nfrom a Timestamp. Range is approximately +-10,000 years.\n\n# Examples\n\nExample 1: Compute Duration from two Timestamps in pseudo code.\n\nTimestamp start = ...;\nTimestamp end = ...;\nDuration duration = ...;\n\nduration.seconds = end.seconds - start.seconds;\nduration.nanos = end.nanos - start.nanos;\n\nif (duration.seconds \u003c 0 \u0026\u0026 duration.nanos \u003e 0) {\nduration.seconds += 1;\nduration.nanos -= 1000000000;\n} else if (duration.seconds \u003e 0 \u0026\u0026 duration.nanos \u003c 0) {\nduration.seconds -= 1;\nduration.nanos += 1000000000;\n}\n\nExample 2: Compute Timestamp from Timestamp + Duration in pseudo code.\n\nTimestamp start = ...;\nDuration duration = ...;\nTimestamp end = ...;\n\nend.seconds = start.seconds + duration.seconds;\nend.nanos = start.nanos + duration.nanos;\n\nif (end.nanos \u003c 0) {\nend.seconds -= 1;\nend.nanos += 1000000000;\n} else if (end.nanos \u003e= 1000000000) {\nend.seconds += 1;\nend.nanos -= 1000000000;\n}\n\nExample 3: Compute Duration from datetime.timedelta in Python.\n\ntd = datetime.timedelta(days=3, minutes=10)\nduration = Duration()\nduration.FromTimedelta(td)\n\n# JSON Mapping\n\nIn JSON format, the Duration type is encoded as a string rather than an\nobject, where the string ends in the suffix \"s\" (indicating seconds) and\nis preceded by the number of seconds, with nanoseconds expressed as\nfractional seconds. For example, 3 seconds with 0 nanoseconds should be\nencoded in JSON format as \"3s\", while 3 seconds and 1 nanosecond should\nbe expressed in JSON format as \"3.000000001s\", and 3 seconds and 1\nmicrosecond should be expressed in JSON format as \"3.000001s\".\n",
+      "name": "Timestamp",
+      "full_name": "google.protobuf.Timestamp",
+      "description": "A Timestamp represents a point in time independent of any time zone or local\ncalendar, encoded as a count of seconds and fractions of seconds at\nnanosecond resolution. The count is relative to an epoch at UTC midnight on\nJanuary 1, 1970, in the proleptic Gregorian calendar which extends the\nGregorian calendar backwards to year one.\n\nAll minutes are 60 seconds long. Leap seconds are \"smeared\" so that no leap\nsecond table is needed for interpretation, using a [24-hour linear\nsmear](https://developers.google.com/time/smear).\n\nThe range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By\nrestricting to that range, we ensure that we can convert to and from [RFC\n3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.\n\n# Examples\n\nExample 1: Compute Timestamp from POSIX `time()`.\n\nTimestamp timestamp;\ntimestamp.set_seconds(time(NULL));\ntimestamp.set_nanos(0);\n\nExample 2: Compute Timestamp from POSIX `gettimeofday()`.\n\nstruct timeval tv;\ngettimeofday(\u0026tv, NULL);\n\nTimestamp timestamp;\ntimestamp.set_seconds(tv.tv_sec);\ntimestamp.set_nanos(tv.tv_usec * 1000);\n\nExample 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.\n\nFILETIME ft;\nGetSystemTimeAsFileTime(\u0026ft);\nUINT64 ticks = (((UINT64)ft.dwHighDateTime) \u003c\u003c 32) | ft.dwLowDateTime;\n\n// A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z\n// is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.\nTimestamp timestamp;\ntimestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));\ntimestamp.set_nanos((INT32) ((ticks % 10000000) * 100));\n\nExample 4: Compute Timestamp from Java `System.currentTimeMillis()`.\n\nlong millis = System.currentTimeMillis();\n\nTimestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)\n.setNanos((int) ((millis % 1000) * 1000000)).build();\n\nExample 5: Compute Timestamp from Java `Instant.now()`.\n\nInstant now = Instant.now();\n\nTimestamp timestamp =\nTimestamp.newBuilder().setSeconds(now.getEpochSecond())\n.setNanos(now.getNano()).build();\n\nExample 6: Compute Timestamp from current time in Python.\n\ntimestamp = Timestamp()\ntimestamp.GetCurrentTime()\n\n# JSON Mapping\n\nIn JSON format, the Timestamp type is encoded as a string in the\n[RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the\nformat is \"{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z\"\nwhere {year} is always expressed using four digits while {month}, {day},\n{hour}, {min}, and {sec} are zero-padded to two digits each. The fractional\nseconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),\nare optional. The \"Z\" suffix indicates the timezone (\"UTC\"); the timezone\nis required. A proto3 JSON serializer should always use UTC (as indicated by\n\"Z\") when printing the Timestamp type and a proto3 JSON parser should be\nable to accept both UTC and other timezones (as indicated by an offset).\n\nFor example, \"2017-01-15T01:30:15.01Z\" encodes 15.01 seconds past\n01:30 UTC on January 15, 2017.\n\nIn JavaScript, one can convert a Date object to this format using the\nstandard\n[toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)\nmethod. In Python, a standard `datetime.datetime` object can be converted\nto this format using\n[`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with\nthe time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use\nthe Joda Time's [`ISODateTimeFormat.dateTime()`](\nhttp://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()\n) to obtain a formatter capable of generating timestamps in this format.\n",
       "fields": [
         {
           "name": "seconds",
           "number": 1,
           "type": "int64",
-          "label": "optional",
-          "description": "Signed seconds of the span of time. Must be from -315,576,000,000\nto +315,576,000,000 inclusive. Note: these bounds are computed from:\n60 sec/min * 60 min/hr * 24 hr/day * 365.25 days/year * 10000 years",
+          "description": "Represents seconds of UTC time since Unix epoch\n1970-01-01T00:00:00Z. Must be from 0001-01-01T00:00:00Z to\n9999-12-31T23:59:59Z inclusive.",
           "json_name": "seconds"
         },
         {
           "name": "nanos",
           "number": 2,
           "type": "int32",
-          "label": "optional",
-          "description": "Signed fractions of a second at nanosecond resolution of the span\nof time. Durations less than one second are represented with a 0\n`seconds` field and a positive or negative `nanos` field. For durations\nof one second or more, a non-zero value for the `nanos` field must be\nof the same sign as the `seconds` field. Must be from -999,999,999\nto +999,999,999 inclusive.",
+          "description": "Non-negative fractions of a second at nanosecond resolution. Negative\nsecond values with fractions must still have non-negative nanos values\nthat count forward in time. Must be from 0 to 999,999,999\ninclusive.",
           "json_name": "nanos"
         }
       ]
-    },
-    {
-      "name": "Empty",
-      "full_name": "google.protobuf.Empty",
-      "description": "A generic empty message that you can re-use to avoid defining duplicated\nempty messages in your APIs. A typical example is to use it as the request\nor the response type of an API method. For instance:\n\nservice Foo {\nrpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty);\n}\n"
     },
     {
       "name": "BoolValue",
@@ -3808,24 +3629,8 @@
           "name": "value",
           "number": 1,
           "type": "bool",
-          "label": "optional",
           "description": "The bool value.",
           "json_name": "value"
-        }
-      ]
-    },
-    {
-      "name": "FieldMask",
-      "full_name": "google.protobuf.FieldMask",
-      "description": "`FieldMask` represents a set of symbolic field paths, for example:\n\npaths: \"f.a\"\npaths: \"f.b.d\"\n\nHere `f` represents a field in some root message, `a` and `b`\nfields in the message found in `f`, and `d` a field found in the\nmessage in `f.b`.\n\nField masks are used to specify a subset of fields that should be\nreturned by a get operation or modified by an update operation.\nField masks also have a custom JSON encoding (see below).\n\n# Field Masks in Projections\n\nWhen used in the context of a projection, a response message or\nsub-message is filtered by the API to only contain those fields as\nspecified in the mask. For example, if the mask in the previous\nexample is applied to a response message as follows:\n\nf {\na : 22\nb {\nd : 1\nx : 2\n}\ny : 13\n}\nz: 8\n\nThe result will not contain specific values for fields x,y and z\n(their value will be set to the default, and omitted in proto text\noutput):\n\n\nf {\na : 22\nb {\nd : 1\n}\n}\n\nA repeated field is not allowed except at the last position of a\npaths string.\n\nIf a FieldMask object is not present in a get operation, the\noperation applies to all fields (as if a FieldMask of all fields\nhad been specified).\n\nNote that a field mask does not necessarily apply to the\ntop-level response message. In case of a REST get operation, the\nfield mask applies directly to the response, but in case of a REST\nlist operation, the mask instead applies to each individual message\nin the returned resource list. In case of a REST custom method,\nother definitions may be used. Where the mask applies will be\nclearly documented together with its declaration in the API.  In\nany case, the effect on the returned resource/resources is required\nbehavior for APIs.\n\n# Field Masks in Update Operations\n\nA field mask in update operations specifies which fields of the\ntargeted resource are going to be updated. The API is required\nto only change the values of the fields as specified in the mask\nand leave the others untouched. If a resource is passed in to\ndescribe the updated values, the API ignores the values of all\nfields not covered by the mask.\n\nIf a repeated field is specified for an update operation, new values will\nbe appended to the existing repeated field in the target resource. Note that\na repeated field is only allowed in the last position of a `paths` string.\n\nIf a sub-message is specified in the last position of the field mask for an\nupdate operation, then new value will be merged into the existing sub-message\nin the target resource.\n\nFor example, given the target message:\n\nf {\nb {\nd: 1\nx: 2\n}\nc: [1]\n}\n\nAnd an update message:\n\nf {\nb {\nd: 10\n}\nc: [2]\n}\n\nthen if the field mask is:\n\npaths: [\"f.b\", \"f.c\"]\n\nthen the result will be:\n\nf {\nb {\nd: 10\nx: 2\n}\nc: [1, 2]\n}\n\nAn implementation may provide options to override this default behavior for\nrepeated and message fields.\n\nIn order to reset a field's value to the default, the field must\nbe in the mask and set to the default value in the provided resource.\nHence, in order to reset all fields of a resource, provide a default\ninstance of the resource and set all fields in the mask, or do\nnot provide a mask as described below.\n\nIf a field mask is not present on update, the operation applies to\nall fields (as if a field mask of all fields has been specified).\nNote that in the presence of schema evolution, this may mean that\nfields the client does not know and has therefore not filled into\nthe request will be reset to their default. If this is unwanted\nbehavior, a specific service may require a client to always specify\na field mask, producing an error if not.\n\nAs with get operations, the location of the resource which\ndescribes the updated values in the request message depends on the\noperation kind. In any case, the effect of the field mask is\nrequired to be honored by the API.\n\n## Considerations for HTTP REST\n\nThe HTTP kind of an update operation which uses a field mask must\nbe set to PATCH instead of PUT in order to satisfy HTTP semantics\n(PUT must only be used for full updates).\n\n# JSON Encoding of Field Masks\n\nIn JSON, a field mask is encoded as a single string where paths are\nseparated by a comma. Fields name in each path are converted\nto/from lower-camel naming conventions.\n\nAs an example, consider the following message declarations:\n\nmessage Profile {\nUser user = 1;\nPhoto photo = 2;\n}\nmessage User {\nstring display_name = 1;\nstring address = 2;\n}\n\nIn proto a field mask for `Profile` may look as such:\n\nmask {\npaths: \"user.display_name\"\npaths: \"photo\"\n}\n\nIn JSON, the same mask is represented as below:\n\n{\nmask: \"user.displayName,photo\"\n}\n\n# Field Masks and Oneof Fields\n\nField masks treat fields in oneofs just as regular fields. Consider the\nfollowing message:\n\nmessage SampleMessage {\noneof test_oneof {\nstring name = 4;\nSubMessage sub_message = 9;\n}\n}\n\nThe field mask can be:\n\nmask {\npaths: \"name\"\n}\n\nOr:\n\nmask {\npaths: \"sub_message\"\n}\n\nNote that oneof type names (\"test_oneof\" in this case) cannot be used in\npaths.\n\n## Field Mask Verification\n\nThe implementation of any API method which has a FieldMask type field in the\nrequest should verify the included field paths, and return an\n`INVALID_ARGUMENT` error if any path is unmappable.",
-      "fields": [
-        {
-          "name": "paths",
-          "number": 1,
-          "type": "string",
-          "label": "repeated",
-          "description": "The set of field mask paths.",
-          "json_name": "paths"
         }
       ]
     },
@@ -3858,27 +3663,45 @@
       ]
     },
     {
-      "name": "Timestamp",
-      "full_name": "google.protobuf.Timestamp",
-      "description": "A Timestamp represents a point in time independent of any time zone or local\ncalendar, encoded as a count of seconds and fractions of seconds at\nnanosecond resolution. The count is relative to an epoch at UTC midnight on\nJanuary 1, 1970, in the proleptic Gregorian calendar which extends the\nGregorian calendar backwards to year one.\n\nAll minutes are 60 seconds long. Leap seconds are \"smeared\" so that no leap\nsecond table is needed for interpretation, using a [24-hour linear\nsmear](https://developers.google.com/time/smear).\n\nThe range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By\nrestricting to that range, we ensure that we can convert to and from [RFC\n3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.\n\n# Examples\n\nExample 1: Compute Timestamp from POSIX `time()`.\n\nTimestamp timestamp;\ntimestamp.set_seconds(time(NULL));\ntimestamp.set_nanos(0);\n\nExample 2: Compute Timestamp from POSIX `gettimeofday()`.\n\nstruct timeval tv;\ngettimeofday(\u0026tv, NULL);\n\nTimestamp timestamp;\ntimestamp.set_seconds(tv.tv_sec);\ntimestamp.set_nanos(tv.tv_usec * 1000);\n\nExample 3: Compute Timestamp from Win32 `GetSystemTimeAsFileTime()`.\n\nFILETIME ft;\nGetSystemTimeAsFileTime(\u0026ft);\nUINT64 ticks = (((UINT64)ft.dwHighDateTime) \u003c\u003c 32) | ft.dwLowDateTime;\n\n// A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z\n// is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.\nTimestamp timestamp;\ntimestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));\ntimestamp.set_nanos((INT32) ((ticks % 10000000) * 100));\n\nExample 4: Compute Timestamp from Java `System.currentTimeMillis()`.\n\nlong millis = System.currentTimeMillis();\n\nTimestamp timestamp = Timestamp.newBuilder().setSeconds(millis / 1000)\n.setNanos((int) ((millis % 1000) * 1000000)).build();\n\nExample 5: Compute Timestamp from Java `Instant.now()`.\n\nInstant now = Instant.now();\n\nTimestamp timestamp =\nTimestamp.newBuilder().setSeconds(now.getEpochSecond())\n.setNanos(now.getNano()).build();\n\nExample 6: Compute Timestamp from current time in Python.\n\ntimestamp = Timestamp()\ntimestamp.GetCurrentTime()\n\n# JSON Mapping\n\nIn JSON format, the Timestamp type is encoded as a string in the\n[RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. That is, the\nformat is \"{year}-{month}-{day}T{hour}:{min}:{sec}[.{frac_sec}]Z\"\nwhere {year} is always expressed using four digits while {month}, {day},\n{hour}, {min}, and {sec} are zero-padded to two digits each. The fractional\nseconds, which can go up to 9 digits (i.e. up to 1 nanosecond resolution),\nare optional. The \"Z\" suffix indicates the timezone (\"UTC\"); the timezone\nis required. A proto3 JSON serializer should always use UTC (as indicated by\n\"Z\") when printing the Timestamp type and a proto3 JSON parser should be\nable to accept both UTC and other timezones (as indicated by an offset).\n\nFor example, \"2017-01-15T01:30:15.01Z\" encodes 15.01 seconds past\n01:30 UTC on January 15, 2017.\n\nIn JavaScript, one can convert a Date object to this format using the\nstandard\n[toISOString()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString)\nmethod. In Python, a standard `datetime.datetime` object can be converted\nto this format using\n[`strftime`](https://docs.python.org/2/library/time.html#time.strftime) with\nthe time format spec '%Y-%m-%dT%H:%M:%S.%fZ'. Likewise, in Java, one can use\nthe Joda Time's [`ISODateTimeFormat.dateTime()`](\nhttp://joda-time.sourceforge.net/apidocs/org/joda/time/format/ISODateTimeFormat.html#dateTime()\n) to obtain a formatter capable of generating timestamps in this format.\n",
+      "name": "Duration",
+      "full_name": "google.protobuf.Duration",
+      "description": "A Duration represents a signed, fixed-length span of time represented\nas a count of seconds and fractions of seconds at nanosecond\nresolution. It is independent of any calendar and concepts like \"day\"\nor \"month\". It is related to Timestamp in that the difference between\ntwo Timestamp values is a Duration and it can be added or subtracted\nfrom a Timestamp. Range is approximately +-10,000 years.\n\n# Examples\n\nExample 1: Compute Duration from two Timestamps in pseudo code.\n\nTimestamp start = ...;\nTimestamp end = ...;\nDuration duration = ...;\n\nduration.seconds = end.seconds - start.seconds;\nduration.nanos = end.nanos - start.nanos;\n\nif (duration.seconds \u003c 0 \u0026\u0026 duration.nanos \u003e 0) {\nduration.seconds += 1;\nduration.nanos -= 1000000000;\n} else if (duration.seconds \u003e 0 \u0026\u0026 duration.nanos \u003c 0) {\nduration.seconds -= 1;\nduration.nanos += 1000000000;\n}\n\nExample 2: Compute Timestamp from Timestamp + Duration in pseudo code.\n\nTimestamp start = ...;\nDuration duration = ...;\nTimestamp end = ...;\n\nend.seconds = start.seconds + duration.seconds;\nend.nanos = start.nanos + duration.nanos;\n\nif (end.nanos \u003c 0) {\nend.seconds -= 1;\nend.nanos += 1000000000;\n} else if (end.nanos \u003e= 1000000000) {\nend.seconds += 1;\nend.nanos -= 1000000000;\n}\n\nExample 3: Compute Duration from datetime.timedelta in Python.\n\ntd = datetime.timedelta(days=3, minutes=10)\nduration = Duration()\nduration.FromTimedelta(td)\n\n# JSON Mapping\n\nIn JSON format, the Duration type is encoded as a string rather than an\nobject, where the string ends in the suffix \"s\" (indicating seconds) and\nis preceded by the number of seconds, with nanoseconds expressed as\nfractional seconds. For example, 3 seconds with 0 nanoseconds should be\nencoded in JSON format as \"3s\", while 3 seconds and 1 nanosecond should\nbe expressed in JSON format as \"3.000000001s\", and 3 seconds and 1\nmicrosecond should be expressed in JSON format as \"3.000001s\".\n",
       "fields": [
         {
           "name": "seconds",
           "number": 1,
           "type": "int64",
-          "label": "optional",
-          "description": "Represents seconds of UTC time since Unix epoch\n1970-01-01T00:00:00Z. Must be from 0001-01-01T00:00:00Z to\n9999-12-31T23:59:59Z inclusive.",
+          "description": "Signed seconds of the span of time. Must be from -315,576,000,000\nto +315,576,000,000 inclusive. Note: these bounds are computed from:\n60 sec/min * 60 min/hr * 24 hr/day * 365.25 days/year * 10000 years",
           "json_name": "seconds"
         },
         {
           "name": "nanos",
           "number": 2,
           "type": "int32",
-          "label": "optional",
-          "description": "Non-negative fractions of a second at nanosecond resolution. Negative\nsecond values with fractions must still have non-negative nanos values\nthat count forward in time. Must be from 0 to 999,999,999\ninclusive.",
+          "description": "Signed fractions of a second at nanosecond resolution of the span\nof time. Durations less than one second are represented with a 0\n`seconds` field and a positive or negative `nanos` field. For durations\nof one second or more, a non-zero value for the `nanos` field must be\nof the same sign as the `seconds` field. Must be from -999,999,999\nto +999,999,999 inclusive.",
           "json_name": "nanos"
         }
       ]
+    },
+    {
+      "name": "FieldMask",
+      "full_name": "google.protobuf.FieldMask",
+      "description": "`FieldMask` represents a set of symbolic field paths, for example:\n\npaths: \"f.a\"\npaths: \"f.b.d\"\n\nHere `f` represents a field in some root message, `a` and `b`\nfields in the message found in `f`, and `d` a field found in the\nmessage in `f.b`.\n\nField masks are used to specify a subset of fields that should be\nreturned by a get operation or modified by an update operation.\nField masks also have a custom JSON encoding (see below).\n\n# Field Masks in Projections\n\nWhen used in the context of a projection, a response message or\nsub-message is filtered by the API to only contain those fields as\nspecified in the mask. For example, if the mask in the previous\nexample is applied to a response message as follows:\n\nf {\na : 22\nb {\nd : 1\nx : 2\n}\ny : 13\n}\nz: 8\n\nThe result will not contain specific values for fields x,y and z\n(their value will be set to the default, and omitted in proto text\noutput):\n\n\nf {\na : 22\nb {\nd : 1\n}\n}\n\nA repeated field is not allowed except at the last position of a\npaths string.\n\nIf a FieldMask object is not present in a get operation, the\noperation applies to all fields (as if a FieldMask of all fields\nhad been specified).\n\nNote that a field mask does not necessarily apply to the\ntop-level response message. In case of a REST get operation, the\nfield mask applies directly to the response, but in case of a REST\nlist operation, the mask instead applies to each individual message\nin the returned resource list. In case of a REST custom method,\nother definitions may be used. Where the mask applies will be\nclearly documented together with its declaration in the API.  In\nany case, the effect on the returned resource/resources is required\nbehavior for APIs.\n\n# Field Masks in Update Operations\n\nA field mask in update operations specifies which fields of the\ntargeted resource are going to be updated. The API is required\nto only change the values of the fields as specified in the mask\nand leave the others untouched. If a resource is passed in to\ndescribe the updated values, the API ignores the values of all\nfields not covered by the mask.\n\nIf a repeated field is specified for an update operation, new values will\nbe appended to the existing repeated field in the target resource. Note that\na repeated field is only allowed in the last position of a `paths` string.\n\nIf a sub-message is specified in the last position of the field mask for an\nupdate operation, then new value will be merged into the existing sub-message\nin the target resource.\n\nFor example, given the target message:\n\nf {\nb {\nd: 1\nx: 2\n}\nc: [1]\n}\n\nAnd an update message:\n\nf {\nb {\nd: 10\n}\nc: [2]\n}\n\nthen if the field mask is:\n\npaths: [\"f.b\", \"f.c\"]\n\nthen the result will be:\n\nf {\nb {\nd: 10\nx: 2\n}\nc: [1, 2]\n}\n\nAn implementation may provide options to override this default behavior for\nrepeated and message fields.\n\nIn order to reset a field's value to the default, the field must\nbe in the mask and set to the default value in the provided resource.\nHence, in order to reset all fields of a resource, provide a default\ninstance of the resource and set all fields in the mask, or do\nnot provide a mask as described below.\n\nIf a field mask is not present on update, the operation applies to\nall fields (as if a field mask of all fields has been specified).\nNote that in the presence of schema evolution, this may mean that\nfields the client does not know and has therefore not filled into\nthe request will be reset to their default. If this is unwanted\nbehavior, a specific service may require a client to always specify\na field mask, producing an error if not.\n\nAs with get operations, the location of the resource which\ndescribes the updated values in the request message depends on the\noperation kind. In any case, the effect of the field mask is\nrequired to be honored by the API.\n\n## Considerations for HTTP REST\n\nThe HTTP kind of an update operation which uses a field mask must\nbe set to PATCH instead of PUT in order to satisfy HTTP semantics\n(PUT must only be used for full updates).\n\n# JSON Encoding of Field Masks\n\nIn JSON, a field mask is encoded as a single string where paths are\nseparated by a comma. Fields name in each path are converted\nto/from lower-camel naming conventions.\n\nAs an example, consider the following message declarations:\n\nmessage Profile {\nUser user = 1;\nPhoto photo = 2;\n}\nmessage User {\nstring display_name = 1;\nstring address = 2;\n}\n\nIn proto a field mask for `Profile` may look as such:\n\nmask {\npaths: \"user.display_name\"\npaths: \"photo\"\n}\n\nIn JSON, the same mask is represented as below:\n\n{\nmask: \"user.displayName,photo\"\n}\n\n# Field Masks and Oneof Fields\n\nField masks treat fields in oneofs just as regular fields. Consider the\nfollowing message:\n\nmessage SampleMessage {\noneof test_oneof {\nstring name = 4;\nSubMessage sub_message = 9;\n}\n}\n\nThe field mask can be:\n\nmask {\npaths: \"name\"\n}\n\nOr:\n\nmask {\npaths: \"sub_message\"\n}\n\nNote that oneof type names (\"test_oneof\" in this case) cannot be used in\npaths.\n\n## Field Mask Verification\n\nThe implementation of any API method which has a FieldMask type field in the\nrequest should verify the included field paths, and return an\n`INVALID_ARGUMENT` error if any path is unmappable.",
+      "fields": [
+        {
+          "name": "paths",
+          "number": 1,
+          "type": "string",
+          "label": "repeated",
+          "description": "The set of field mask paths.",
+          "json_name": "paths"
+        }
+      ]
+    },
+    {
+      "name": "Empty",
+      "full_name": "google.protobuf.Empty",
+      "description": "A generic empty message that you can re-use to avoid defining duplicated\nempty messages in your APIs. A typical example is to use it as the request\nor the response type of an API method. For instance:\n\nservice Foo {\nrpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty);\n}\n"
     },
     {
       "name": "Value",
@@ -3896,7 +3719,6 @@
                 "name": "NullValue",
                 "full_name": "google.protobuf.NullValue"
               },
-              "label": "optional",
               "description": "Represents a null value.",
               "json_name": "nullValue"
             },
@@ -3904,7 +3726,6 @@
               "name": "number_value",
               "number": 2,
               "type": "double",
-              "label": "optional",
               "description": "Represents a double value.",
               "json_name": "numberValue"
             },
@@ -3912,7 +3733,6 @@
               "name": "string_value",
               "number": 3,
               "type": "string",
-              "label": "optional",
               "description": "Represents a string value.",
               "json_name": "stringValue"
             },
@@ -3920,7 +3740,6 @@
               "name": "bool_value",
               "number": 4,
               "type": "bool",
-              "label": "optional",
               "description": "Represents a boolean value.",
               "json_name": "boolValue"
             },
@@ -3932,7 +3751,6 @@
                 "name": "Struct",
                 "full_name": "google.protobuf.Struct"
               },
-              "label": "optional",
               "description": "Represents a structured value.",
               "json_name": "structValue"
             },
@@ -3944,7 +3762,6 @@
                 "name": "ListValue",
                 "full_name": "google.protobuf.ListValue"
               },
-              "label": "optional",
               "description": "Represents a repeated `Value`.",
               "json_name": "listValue"
             }

@@ -68,7 +68,6 @@
           "name": "username",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Unique username for the account.",
           "json_name": "username",
           "doc": {
@@ -82,7 +81,6 @@
           "name": "email",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Email address for account verification and notifications.",
           "json_name": "email",
           "doc": {
@@ -94,7 +92,6 @@
           "name": "phone",
           "number": 3,
           "type": "string",
-          "label": "optional",
           "description": "Phone number for two-factor authentication.",
           "json_name": "phone",
           "doc": {
@@ -105,7 +102,6 @@
           "name": "password",
           "number": 4,
           "type": "string",
-          "label": "optional",
           "description": "Password for the account.",
           "json_name": "password",
           "doc": {
@@ -122,7 +118,6 @@
             "name": "Profile",
             "full_name": "examples.doc.Profile"
           },
-          "label": "optional",
           "description": "Profile information.",
           "json_name": "profile"
         }
@@ -141,7 +136,6 @@
             "name": "Account",
             "full_name": "examples.doc.Account"
           },
-          "label": "optional",
           "description": "The created account.",
           "json_name": "account"
         }
@@ -156,7 +150,6 @@
           "name": "account_id",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Account identifier.",
           "json_name": "accountId",
           "doc": {
@@ -179,7 +172,6 @@
             "name": "Account",
             "full_name": "examples.doc.Account"
           },
-          "label": "optional",
           "description": "The requested account.",
           "json_name": "account"
         }
@@ -194,7 +186,6 @@
           "name": "account_id",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Account identifier.",
           "json_name": "accountId",
           "doc": {
@@ -232,7 +223,6 @@
             "name": "Profile",
             "full_name": "examples.doc.Profile"
           },
-          "label": "optional",
           "description": "Updated profile information.",
           "json_name": "profile"
         }
@@ -251,7 +241,6 @@
             "name": "Account",
             "full_name": "examples.doc.Account"
           },
-          "label": "optional",
           "description": "The updated account.",
           "json_name": "account"
         }
@@ -266,7 +255,6 @@
           "name": "page_size",
           "number": 1,
           "type": "int32",
-          "label": "optional",
           "description": "Maximum number of accounts to return (1-100).",
           "json_name": "pageSize",
           "doc": {
@@ -278,7 +266,6 @@
           "name": "page_token",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Pagination token from previous response.",
           "json_name": "pageToken",
           "doc": {
@@ -320,7 +307,6 @@
           "name": "next_page_token",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Token for fetching the next page.",
           "json_name": "nextPageToken"
         },
@@ -328,7 +314,6 @@
           "name": "total_count",
           "number": 3,
           "type": "int32",
-          "label": "optional",
           "description": "Total count of matching accounts.",
           "json_name": "totalCount",
           "doc": {
@@ -346,7 +331,6 @@
           "name": "id",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Unique account identifier.",
           "json_name": "id",
           "doc": {
@@ -358,7 +342,6 @@
           "name": "username",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Account username.",
           "json_name": "username",
           "doc": {
@@ -371,7 +354,6 @@
           "name": "email",
           "number": 3,
           "type": "string",
-          "label": "optional",
           "description": "Account email address.",
           "json_name": "email",
           "doc": {
@@ -382,7 +364,6 @@
           "name": "phone",
           "number": 4,
           "type": "string",
-          "label": "optional",
           "description": "Account phone number.",
           "json_name": "phone",
           "doc": {
@@ -397,7 +378,6 @@
             "name": "Status",
             "full_name": "examples.doc.Account.Status"
           },
-          "label": "optional",
           "description": "Current account status.",
           "json_name": "status",
           "doc": {
@@ -408,7 +388,6 @@
           "name": "created_at",
           "number": 6,
           "type": "string",
-          "label": "optional",
           "description": "Account creation timestamp.",
           "json_name": "createdAt",
           "doc": {
@@ -420,7 +399,6 @@
           "name": "updated_at",
           "number": 7,
           "type": "string",
-          "label": "optional",
           "description": "Last update timestamp.",
           "json_name": "updatedAt",
           "doc": {
@@ -432,7 +410,6 @@
           "name": "last_login_at",
           "number": 8,
           "type": "string",
-          "label": "optional",
           "description": "Last login timestamp.",
           "json_name": "lastLoginAt",
           "doc": {
@@ -448,7 +425,6 @@
             "name": "Profile",
             "full_name": "examples.doc.Profile"
           },
-          "label": "optional",
           "description": "Profile information.",
           "json_name": "profile"
         }
@@ -492,7 +468,6 @@
           "name": "display_name",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Display name.",
           "json_name": "displayName",
           "doc": {
@@ -503,7 +478,6 @@
           "name": "bio",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Profile bio/description.",
           "json_name": "bio",
           "doc": {
@@ -514,7 +488,6 @@
           "name": "avatar_url",
           "number": 3,
           "type": "string",
-          "label": "optional",
           "description": "Profile avatar URL.",
           "json_name": "avatarUrl",
           "doc": {
@@ -525,7 +498,6 @@
           "name": "website",
           "number": 4,
           "type": "string",
-          "label": "optional",
           "description": "Personal website.",
           "json_name": "website",
           "doc": {
@@ -536,7 +508,6 @@
           "name": "location",
           "number": 5,
           "type": "string",
-          "label": "optional",
           "description": "Location (city, country).",
           "json_name": "location",
           "doc": {
@@ -547,7 +518,6 @@
           "name": "date_of_birth",
           "number": 6,
           "type": "string",
-          "label": "optional",
           "description": "Date of birth.",
           "json_name": "dateOfBirth",
           "doc": {
@@ -562,7 +532,6 @@
             "name": "SocialLinks",
             "full_name": "examples.doc.SocialLinks"
           },
-          "label": "optional",
           "description": "Social links.",
           "json_name": "social"
         }
@@ -577,7 +546,6 @@
           "name": "twitter",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Twitter/X profile URL.",
           "json_name": "twitter",
           "doc": {
@@ -588,7 +556,6 @@
           "name": "linkedin",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "LinkedIn profile URL.",
           "json_name": "linkedin",
           "doc": {
@@ -599,7 +566,6 @@
           "name": "github",
           "number": 3,
           "type": "string",
-          "label": "optional",
           "description": "GitHub profile URL.",
           "json_name": "github",
           "doc": {
@@ -617,7 +583,6 @@
           "name": "hostname",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Server hostname.",
           "json_name": "hostname",
           "doc": {
@@ -629,7 +594,6 @@
           "name": "ipv4_address",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Server IPv4 address.",
           "json_name": "ipv4Address",
           "doc": {
@@ -640,7 +604,6 @@
           "name": "ipv6_address",
           "number": 3,
           "type": "string",
-          "label": "optional",
           "description": "Server IPv6 address.",
           "json_name": "ipv6Address",
           "doc": {
@@ -651,7 +614,6 @@
           "name": "cidr",
           "number": 4,
           "type": "string",
-          "label": "optional",
           "description": "Network CIDR block.",
           "json_name": "cidr",
           "doc": {
@@ -662,7 +624,6 @@
           "name": "mac_address",
           "number": 5,
           "type": "string",
-          "label": "optional",
           "description": "MAC address of the network interface.",
           "json_name": "macAddress",
           "doc": {
@@ -680,7 +641,6 @@
           "name": "card_number",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Credit card number.",
           "json_name": "cardNumber",
           "doc": {
@@ -691,7 +651,6 @@
           "name": "iban",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "IBAN for bank transfers.",
           "json_name": "iban",
           "doc": {
@@ -702,7 +661,6 @@
           "name": "bic",
           "number": 3,
           "type": "string",
-          "label": "optional",
           "description": "Bank BIC/SWIFT code.",
           "json_name": "bic",
           "doc": {
@@ -720,7 +678,6 @@
           "name": "content_base64",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Base64 encoded binary content.",
           "json_name": "contentBase64",
           "doc": {
@@ -732,7 +689,6 @@
           "name": "hash_hex",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "Hexadecimal encoded hash.",
           "json_name": "hashHex",
           "doc": {
@@ -750,7 +706,6 @@
           "name": "id",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Article unique identifier.",
           "json_name": "id",
           "doc": {
@@ -762,7 +717,6 @@
           "name": "slug",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "URL-friendly slug for the article.",
           "json_name": "slug",
           "doc": {
@@ -776,7 +730,6 @@
           "name": "title",
           "number": 3,
           "type": "string",
-          "label": "optional",
           "description": "Article title.",
           "json_name": "title",
           "doc": {
@@ -788,7 +741,6 @@
           "name": "content",
           "number": 4,
           "type": "string",
-          "label": "optional",
           "description": "Article content.",
           "json_name": "content"
         },
@@ -796,7 +748,6 @@
           "name": "published_at",
           "number": 5,
           "type": "string",
-          "label": "optional",
           "description": "Publication date.",
           "json_name": "publishedAt",
           "doc": {
@@ -807,7 +758,6 @@
           "name": "read_duration",
           "number": 6,
           "type": "string",
-          "label": "optional",
           "description": "Time to read (e.g., \"5m\", \"300s\").",
           "json_name": "readDuration",
           "doc": {
@@ -825,7 +775,6 @@
           "name": "sku",
           "number": 1,
           "type": "string",
-          "label": "optional",
           "description": "Internal product SKU with custom format.",
           "json_name": "sku",
           "doc": {
@@ -838,7 +787,6 @@
           "name": "license_key",
           "number": 2,
           "type": "string",
-          "label": "optional",
           "description": "License key with custom format.",
           "json_name": "licenseKey",
           "doc": {
@@ -850,7 +798,6 @@
           "name": "tracking_number",
           "number": 3,
           "type": "string",
-          "label": "optional",
           "description": "Tracking number with carrier-specific format.",
           "json_name": "trackingNumber",
           "doc": {
